@@ -6007,6 +6007,9 @@ var CARD_ANSWERS = [
  { k: ["when maintenance is due","know when maintenance","know when to get the maintenance","when to get the maintenance","when to get maintenance","when to do maintenance","when to do the maintenance","when to get an oil change","when to get oil change","when to get my oil changed","when is maintenance due","when is my maintenance due","when do i need maintenance","when does my car need maintenance","when does the car need maintenance","when is my next maintenance","when is my next oil change","know when to get an oil change","when do i get an oil change","when is service due","when is my service due","maintenance schedule","how do i know when my car needs service"],
    a: "Flexdrive tracks your car\u2019s maintenance schedule and will let you know through the app when service is due. You can ignore a general \u201cMaintenance Due\u201d message on the dashboard.\n\nWhen it\u2019s time, take the car to an approved vendor and tell them \u201cThis is a Flexdrive vehicle.\u201d A warning or check engine light is different: get that looked at by an approved vendor as soon as possible.\n\nAsk me \u201capproved vendors\u201d to see the shops near you.", topic: "Maintenance schedule" },
 
+ { k: ["holiday hours","holidays","holiday","are you open on christmas","open on christmas","christmas hours","christmas eve","open on new year","new years day","new year's day","new years eve","open on thanksgiving","open on the holiday","closed for the holiday","are you closed on"],
+   a: "Flexdrive offices close on Lyft\u2019s company holidays.", topic: "Office hours / office location", holidayCard: true },
+
  // Nov 30 2026: from Unmatched / Escalation logs Nov 17-30.
  { k: ["didn't complete my minimum","didn't complete my 20","couldn't complete my minimum","didn't make my minimum","won't make my minimum","won't make the 20","missed my minimum","missed the ride minimum","didn't meet the minimum","didn't meet my minimum","can't meet the minimum","couldn't meet my minimum","not complete my minimum"],
    a: "If a car problem, repair or tow kept you from driving, tap Talk to Someone, choose \u201cCredit for days I couldn\u2019t drive,\u201d and include which days and what happened. Your office will review it.", topic: "Credit request" },
@@ -6037,7 +6040,7 @@ var CARD_ANSWERS = [
    a: "The minimum rental is 7 days. After that, your rental renews each week on the same day of the week you picked up the car, until you return it.", topic: "Minimum rental period" },
 
  { k: ["what is your response","response to my issue","response to my request","did you get my message","did you get my request","when will i hear back","when will someone respond","when will they respond","when will someone get back","any update on my request","status of my request","haven't heard back","have not heard back","still haven't heard"],
-   a: "Your rental office replies by email, usually within 1 business day. I can\u2019t see your request or your account, so I can\u2019t check its status here. If it\u2019s been longer than that, tap Talk to Someone and mention your earlier request.", topic: "Contact info / phone number / how to reach Flexdrive" },
+   a: "Your rental office replies by email, usually within 1 business day. I can\u2019t see your request or your account, so I can\u2019t check its status here. If it\u2019s been longer than that, tap Talk to Someone and mention your earlier request.", topic: "Contact info / phone number / how to reach Flexdrive", replyTiming: true },
 
  { k: ["haven't received my credit","have not received my credit","still haven't received my credit","where is my credit","waiting for my credit","waiting on my credit","credit hasn't","didn't get my credit","did not get my credit","never got my credit","never received my credit"],
    a: "I can\u2019t see your account, so I can\u2019t check a credit. Tap Talk to Someone and include when you were told about the credit and who you spoke with, and your office will look into it.", topic: "Billing / payments" },
@@ -6245,7 +6248,7 @@ var CARD_ANSWERS = [
     a: "If you got a maintenance or inspection reminder but already had the work done (or you believe it's in error), send us a photo of the bill or receipt showing it was completed. Tap Talk to Someone, choose \"Send a receipt, photos or documents\", and attach the photo. Once we verify it, we'll reset your maintenance miles and update your record so the reminders stop.", showTalkBtn: true, topic: "Maintenance / inspection reminder" },
 
   { k: ["how quickly does the team respond","how long until someone responds","response time","how fast will you respond","when will i hear back","how long to get a response","how long does it take to hear back","how soon will someone reply","how long for a reply"],
-    a: "Our team typically responds within one business day. If your issue is urgent or safety-related, tap Talk to Someone below so it's flagged right away.", showTalkBtn: true, topic: "Response time expectation" },
+    a: "Your rental office usually replies by email within 1 business day. The message form isn\u2019t monitored for emergencies: for roadside help call Holman 24/7 at (833) 274-5938, and for immediate danger call 911.", showTalkBtn: true, topic: "Response time expectation", replyTiming: true },
 
  { k: ["remarketing timeline","swap appointment timeline","how long until swap","when do i swap","remarketing days"],
  a: "Day 10: initial notice sent. Day 24: warning about rideshare ineligibility. Day 38: vehicle deactivated — blocked from going online. Repeatedly missing swap appointments can result in DNR status.", topic: "Swaps" },
@@ -7694,9 +7697,15 @@ function sendMessage() {
    }
    isTyping = false; return;
  }
- if (_typed && !_replay && !userRegion && window.milesHoldQuestion && !(typeof EMERGENCY_REGEX !== 'undefined' && EMERGENCY_REGEX.test(text))
-     && !/^(hi|hello|hey|hola|thanks|thank you|gracias|bye|ok|okay|yes|yeah|yea|yep|no|nope|help|menu)\b/i.test(text)) {
-   window.milesHoldQuestion(text); isTyping = false; return;
+ // Nov 30 2026: an office is required before Miles answers anything (typed or Help-menu topics).
+ // Only urgent safety/roadside messages get an answer right away.
+ if (!_replay && !userRegion && window.milesHoldQuestion) {
+   var _urgent = (typeof EMERGENCY_REGEX !== 'undefined' && EMERGENCY_REGEX.test(text))
+     || /\b(911|fire|smoke|accident|crash(ed)?|collision|hit me|got hit|was hit|hurt|injur|bleeding|stranded|tow(ed|ing)?|won'?t start|wont start|dead battery|flat tire|locked out|lockout|stolen|police|emergency|unsafe|danger|choque|accidente|grúa|robado)\b/i.test(text);
+   if (!_urgent) {
+     var _smallTalk = /^(hi|hello|hey|hola|good (morning|afternoon|evening)|thanks|thank you|gracias|bye|ok|okay|yes|yeah|yea|yep|no|nope|help|menu|test|start)[.!?\s]*$/i.test(text);
+     window.milesHoldQuestion(_smallTalk ? null : text); isTyping = false; return;
+   }
  }
 
 
@@ -7797,6 +7806,7 @@ function sendMessage() {
  var officeMsg = 'Your Flexdrive office:\n' + office.address + '\nHours: ' + office.hours;
         if (isUnstaffed(userRegion)) { officeMsg = officeShortName(userRegion) + ' is currently unstaffed — drop-off & remote support only.'; }
  else if (regionData) officeMsg += '\n' + (regionData.hasTolls ? 'Toll charges may apply to your account.' : 'No tolls in this region.');
+ if (!isUnstaffed(userRegion)) officeMsg += (window.milesHolidayNote ? window.milesHolidayNote(userRegion) : '');
  removeTyping();
  renderMessage('assistant', officeMsg);
  isTyping = false;
@@ -8223,6 +8233,7 @@ function handleLocationInput(locationText) {
  } else {
  officeText = "Your Flexdrive office: " + regionData.office.address + "\nHours: " + regionData.office.hours;
  }
+ officeText += (window.milesHolidayNote ? window.milesHolidayNote(region) : '');
 
     var regionTaglines = {
       PDX: "Rain or shine in the Rose City — Portland drivers, we've got you covered.",
@@ -8257,6 +8268,7 @@ function handleLocationInput(locationText) {
     } else {
       officeBlock = "Your Flexdrive office: " + regionData.office.address + "\nHours: " + regionData.office.hours;
     }
+    officeBlock += (window.milesHolidayNote ? window.milesHolidayNote(region) : '');
 
     var tollLine = regionData.hasTolls ? "Toll charges may apply to your account." : "No tolls in this region.";
 
@@ -9125,6 +9137,7 @@ function doSubmit(name, email, phone, reason, message, regionName, attachment, r
  })
  .then(function(response) { return response.json().then(function(body) {
    if (!response.ok || !MilesFlow.acknowledged(body)) throw new Error(body.error || 'Receipt not confirmed.');
+   try { if (window.milesSaveRequest) window.milesSaveRequest(body, payload); } catch (e) {}
  }); })
  .then(function() {
  contactSending = false;
@@ -9990,6 +10003,7 @@ function clearAttachment() {
       }, 350);
     }
     if (!silent) rememberBot(message);
+    try { if (window.milesAfterOffice && !held) setTimeout(function () { window.milesAfterOffice(code); }, 1400); } catch (e) {}
     // Keep original session reporting, but never include GPS coordinates.
     try { logSession(code,VENDORS[code].regionName); } catch(e) {}
     if (pendingContact) { var mode=pendingContact; pendingContact=null; openContactModal(mode); }
@@ -10066,7 +10080,16 @@ function clearAttachment() {
   // Nov 2026: a question asked before picking an office is held, the office list is shown,
   // and the question is answered right after the office is chosen (so answers and logs use that office).
   window.milesHoldQuestion=function(text) {
-    window.milesHeldQuestion=text;
+    window.milesHeldQuestion=text || null;
+    if (!text) {
+      pendingOffice=null; officeVersion++; enableChat();
+      document.querySelectorAll('.office-setup').forEach(function(el) { el.remove(); });
+      renderMessage('assistant', window.milesLang==='es'
+        ? 'Para empezar, elige la oficina donde rentas tu auto. Así puedo darte la información correcta.'
+        : 'To get started, pick the office where you rent your car so I can give you the right information.', officeChoices());
+      window.milesChangingOffice=true;
+      return;
+    }
     pendingOffice=null; officeVersion++; enableChat();
     document.querySelectorAll('.office-setup').forEach(function(el) { el.remove(); });
     renderMessage('assistant', window.milesLang==='es'
@@ -10829,7 +10852,8 @@ function clearAttachment() {
   var baseSend=window.sendMessage;
   window.sendMessage=function() {
     var text=(userInput.value||'').trim();
-    var talk=text && !isTyping && window.__milesTyped ? R.smallTalk(text, window.milesLang) : null;
+    // Nov 30 2026: before an office is picked, greetings go to the office prompt instead of small talk.
+    var talk=text && !isTyping && window.__milesTyped && (typeof userRegion==='undefined' || userRegion) ? R.smallTalk(text, window.milesLang) : null;
     if (!talk) return baseSend.apply(this,arguments);
     window.__milesTyped=false;
     renderMessage('user',text);
@@ -11400,5 +11424,274 @@ function clearAttachment() {
   if (typeof baseOpen === 'function') window.openContactModal = function () { hint.hidden = true; return baseOpen.apply(this, arguments); };
 })();
 </script>
+<script>
+// HOLIDAYS + REPLY TIMING (Nov 30 2026). Source: 2026 Flexdrive Field Holiday Operating Hours guide.
+// Closed: New Year's Day, MLK Day, Presidents' Day, Memorial Day, Juneteenth, July 4 (actual), Labor Day,
+// Thanksgiving, Christmas Day. Open: July 3 (observed), Nov 23-25, Nov 27, Dec 24, Dec 31.
+// Dates after Jan 1 2027 follow the same rules until the 2027 guide is published (check it then).
+(function () {
+  var NAMES = { newyear: ["New Year\u2019s Day","A\u00f1o Nuevo"], mlk: ["Martin Luther King Jr. Day","D\u00eda de Martin Luther King Jr."],
+    presidents: ["Presidents\u2019 Day","D\u00eda de los Presidentes"], memorial: ["Memorial Day","Memorial Day"], juneteenth: ["Juneteenth","Juneteenth"],
+    july4: ["Independence Day","D\u00eda de la Independencia"], labor: ["Labor Day","D\u00eda del Trabajo"], thanksgiving: ["Thanksgiving","Acci\u00f3n de Gracias"],
+    christmas: ["Christmas Day","Navidad"] };
+  var OPEN_2026 = [[10,23,"Week of Gratitude"],[10,24,"Week of Gratitude"],[10,25,"Week of Gratitude"],[10,27,"the day after Thanksgiving"],[11,24,"Christmas Eve"],[11,31,"New Year\u2019s Eve"]];
+  var DAYS = { en: ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'], es: ['domingo','lunes','martes','mi\u00e9rcoles','jueves','viernes','s\u00e1bado'] };
+  var MONTHS = { en: ['January','February','March','April','May','June','July','August','September','October','November','December'],
+    es: ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'] };
+  function lang() { return window.milesLang === 'es' ? 'es' : 'en'; }
+  function zoneOf(code) { try { return window.MilesExtrasRules.zone(code); } catch (e) { return 'America/Los_Angeles'; } }
+  function officeNow(code) {
+    var parts = new Intl.DateTimeFormat('en-US', { timeZone: zoneOf(code), year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(window.__milesNow ? new Date(window.__milesNow) : new Date());
+    var g = function (t) { var x = parts.find(function (p) { return p.type === t; }); return x ? +x.value : 0; };
+    return { date: new Date(g('year'), g('month') - 1, g('day')), minutes: (g('hour') % 24) * 60 + g('minute') };
+  }
+  function hoursOf(code) {
+    var h = (VENDORS[code] && VENDORS[code].office && VENDORS[code].office.hours) || 'Monday-Friday, 9:00 AM - 5:00 PM';
+    var m = h.match(/(\d{1,2}):(\d{2})\s*(AM|PM)\s*[-\u2013]\s*(\d{1,2}):(\d{2})\s*(AM|PM)/i);
+    function mins(hh, mm, ap) { hh = +hh % 12; if (/pm/i.test(ap)) hh += 12; return hh * 60 + (+mm); }
+    return m ? { open: mins(m[1], m[2], m[3]), close: mins(m[4], m[5], m[6]) } : { open: 540, close: 1020 };
+  }
+  function clock(min, l) { var h = Math.floor(min / 60), m = min % 60, ap = h >= 12 ? 'PM' : 'AM'; h = h % 12 || 12; return h + ':' + (m < 10 ? '0' : '') + m + ' ' + (l === 'es' ? (ap === 'AM' ? 'a. m.' : 'p. m.') : ap); }
+  function closedHoliday(d) { var h = holidayOn(d); return h && h.closed ? h : null; }
+  function isWorkday(d) { var w = d.getDay(); return w !== 0 && w !== 6 && !closedHoliday(d); }
+  function addDays(d, n) { var x = new Date(d); x.setDate(x.getDate() + n); return x; }
+  function longDate(d, l, withYear) { return (l === 'es' ? DAYS.es[d.getDay()] + ' ' + d.getDate() + ' de ' + MONTHS.es[d.getMonth()] : DAYS.en[d.getDay()] + ', ' + MONTHS.en[d.getMonth()] + ' ' + d.getDate()) + (withYear ? (l === 'es' ? ' de ' : ', ') + d.getFullYear() : ''); }
+  function holidayName(h, l) { return (NAMES[h.key] || [h.key, h.key])[l === 'es' ? 1 : 0]; }
+  function closures(code, days) {
+    var l = lang(), now = officeNow(code), out = [];
+    for (var i = 0; i <= days; i++) {
+      var d = addDays(now.date, i), h = closedHoliday(d);
+      if (!h || d.getDay() === 0 || d.getDay() === 6) continue;
+      out.push({ i: i, text: longDate(d, l, d.getFullYear() !== now.date.getFullYear()), name: holidayName(h, l) });
+    }
+    return out;
+  }
+  window.milesHolidayNote = function (code) {
+    try {
+      var l = lang(), c = closures(code, 14);
+      if (!c.length) return '';
+      return '\n' + c.map(function (x) {
+        return x.i === 0 ? (l === 'es' ? 'Cerrado hoy por ' + x.name + '.' : 'Closed today for ' + x.name + '.')
+                         : (l === 'es' ? 'Cerrado el ' + x.text + ' por ' + x.name + '.' : 'Closed ' + x.text + ' for ' + x.name + '.');
+      }).join(' ');
+    } catch (e) { return ''; }
+  };
+  window.milesReplyTiming = function (code) {
+    if (!code || !VENDORS[code] || (typeof isUnstaffed === 'function' && isUnstaffed(code))) return '';
+    var l = lang(), now = officeNow(code), hrs = hoursOf(code), today = now.date;
+    var usual = l === 'es' ? ' Normalmente responden por correo en 1 día hábil.' : ' Replies usually come by email within 1 business day.';
+    var soon = closures(code, 7).filter(function (x) { return x.i > 0; }).map(function (x) { return l === 'es' ? ' Cerrado el ' + x.text + ' por ' + x.name + '.' : ' Closed ' + x.text + ' for ' + x.name + '.'; }).join('');
+    if (isWorkday(today) && now.minutes >= hrs.open && now.minutes < hrs.close)
+      return (l === 'es' ? 'Tu oficina está abierta ahora hasta las ' + clock(hrs.close, l) + '.' : 'Your office is open now until ' + clock(hrs.close, l) + '.') + usual + soon;
+    if (isWorkday(today) && now.minutes < hrs.open)
+      return (l === 'es' ? 'Tu oficina abre hoy a las ' + clock(hrs.open, l) + '.' : 'Your office opens today at ' + clock(hrs.open, l) + '.') + usual + soon;
+    var next = addDays(today, 1); for (var i = 0; i < 14 && !isWorkday(next); i++) next = addDays(next, 1);
+    var when = (+addDays(today, 1) === +next) ? (l === 'es' ? 'mañana' : 'tomorrow') : longDate(next, l, next.getFullYear() !== today.getFullYear());
+    var hol = closedHoliday(today);
+    var why = hol ? (l === 'es' ? 'Tu oficina está cerrada hoy por ' + holidayName(hol, l) + '.' : 'Your office is closed today for ' + holidayName(hol, l) + '.')
+      : (today.getDay() === 0 || today.getDay() === 6) ? (l === 'es' ? 'Tu oficina está cerrada el fin de semana.' : 'Your office is closed for the weekend.')
+      : (l === 'es' ? 'Tu oficina ya cerró por hoy.' : 'Your office is closed for the day.');
+    return why + (l === 'es' ? ' Tu mensaje los estará esperando cuando abran el ' + when + ' a las ' + clock(hrs.open, l) + '.' : ' Your message will be waiting when they open ' + when + ' at ' + clock(hrs.open, l) + '.');
+  };
+  function holidayAnswer() {
+    var code = window.userRegion || 'PDX', l = lang(), now = officeNow(code), open = [];
+    // List only dates confirmed in the published guide (2026 guide runs through Jan 1, 2027).
+    var LAST_CONFIRMED = new Date(2027, 0, 1);
+    var closed = closures(code, 60).filter(function (x) { return +addDays(now.date, x.i) <= +LAST_CONFIRMED; }).map(function (x) { return x.text + ' (' + x.name + ')'; });
+    for (var i = 0; i <= 60; i++) {
+      var d = addDays(now.date, i);
+      if (d.getFullYear() === 2026) OPEN_2026.forEach(function (o) { if (d.getMonth() === o[0] && d.getDate() === o[1]) open.push(longDate(d, l) + ' (' + o[2] + ')'); });
+    }
+    var txt = l === 'es'
+      ? 'Las oficinas de Flexdrive cierran en los feriados de Lyft.' + (closed.length ? ' Próximos cierres: ' + closed.join('; ') + '.' : '') + (open.length ? ' Abiertas: ' + open.join('; ') + '.' : '')
+      : 'Flexdrive offices close on Lyft\u2019s company holidays.' + (closed.length ? ' Coming up, closed: ' + closed.join('; ') + '.' : '') + (open.length ? ' Open: ' + open.join('; ') + '.' : '');
+    return txt + (l === 'es'
+      ? '\n\nSi devuelves tu carro en un día cerrado, usa el buzón de llaves; tu contrato se cierra el siguiente día hábil. Los mensajes enviados ese día se responden cuando la oficina vuelve a abrir.'
+      : '\n\nIf you return your car on a closed day, use the overnight drop box; your contract closes the next business day. Messages sent that day are answered when the office reopens.');
+  }
+  try { CARD_ANSWERS.forEach(function (c) { if (c.holidayCard) Object.defineProperty(c, 'a', { get: holidayAnswer, configurable: true }); }); } catch (e) {}
+  var baseOpen = window.openContactModal;
+  if (typeof baseOpen === 'function') window.openContactModal = function () {
+    var r = baseOpen.apply(this, arguments);
+    try {
+      var hours = document.querySelector('#contactModal .modal-hours');
+      var line = document.getElementById('formReplyTiming');
+      if (!line) { line = document.createElement('div'); line.id = 'formReplyTiming'; line.className = 'form-reply-timing'; }
+      var t = window.milesReplyTiming(window.userRegion);
+      line.textContent = t ? '\u23f1 ' + t : ''; line.hidden = !t;
+      if (hours && !hours.hidden) hours.appendChild(line); else if (hours) hours.after(line);
+    } catch (e) {}
+    return r;
+  };
+})();
+</script>
+<style>.form-reply-timing { margin-top:6px; font-weight:600; color:#0F406A; font-size:13px; line-height:1.45; } @media (prefers-color-scheme: dark) { .form-reply-timing { color:#C0C8D4; } }</style>
+<script>
+// REPLY TIMING in chat answers and on the "sent" screen (Nov 30 2026).
+(function () {
+  function timing() { try { return window.userRegion ? window.milesReplyTiming(window.userRegion) : ''; } catch (e) { return ''; } }
+  try {
+    CARD_ANSWERS.forEach(function (c) {
+      if (!c.replyTiming) return;
+      var base = c.a;
+      Object.defineProperty(c, 'a', { configurable: true, get: function () {
+        var t = timing();
+        return t ? base + '\n\n' + (window.milesLang === 'es' ? 'Ahora mismo: ' : 'Right now: ') + t : base;
+      } });
+    });
+  } catch (e) {}
+  var view = document.getElementById('modalSuccessView');
+  if (!view) return;
+  function update() {
+    if (getComputedStyle(view).display === 'none') return;
+    var t = timing(), anchor = document.getElementById('modalSuccessText');
+    var line = document.getElementById('successReplyTiming');
+    if (!line) { line = document.createElement('p'); line.id = 'successReplyTiming'; line.className = 'form-reply-timing'; if (anchor) anchor.after(line); }
+    line.textContent = t ? '\u23f1 ' + t : ''; line.hidden = !t;
+  }
+  new MutationObserver(update).observe(view, { attributes: true, attributeFilter: ['style', 'class', 'hidden'] });
+})();
+</script>
+<script>
+// FOLLOW-UPS (Nov 30 2026). Miles remembers requests sent from this phone (ID, reason, time; never the
+// message text) for 14 days. On a return visit it shows when the last request was sent, and after
+// 1 business day offers "Follow up", which adds a note to the SAME request (Apps Script action=followup).
+(function () {
+  var KEY = 'miles_requests', DAY = 86400000;
+  function load() { try { return JSON.parse(localStorage.getItem(KEY) || '[]').filter(function (r) { return r && r.id && Date.now() - r.sentAt < 14 * DAY; }); } catch (e) { return []; } }
+  function save(list) { try { localStorage.setItem(KEY, JSON.stringify(list.slice(0, 5))); } catch (e) {} }
+  function es() { return window.milesLang === 'es'; }
+  window.milesSaveRequest = function (body, payload) {
+    if (!body || !body.submissionId) return;
+    var sel = document.getElementById('cf-reason'), label = '';
+    try { label = sel.options[sel.selectedIndex].text; } catch (e) {}
+    var list = load().filter(function (r) { return r.id !== body.submissionId; });
+    list.unshift({ id: body.submissionId, region: payload.region, reason: label || payload.reason || '', sentAt: Date.now(), followedAt: 0 });
+    save(list);
+  };
+  function latest(region) { var l = load().filter(function (r) { return r.region === region; }); return l[0] || null; }
+  // Office wall clock + 1 business day (same rules as the Apps Script reminder).
+  function wall(ms, code) {
+    var parts = new Intl.DateTimeFormat('en-US', { timeZone: window.MilesExtrasRules.zone(code), year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date(ms));
+    var g = function (t) { return +parts.find(function (x) { return x.type === t; }).value; };
+    return { y: g('year'), m: g('month') - 1, d: g('day'), min: (g('hour') % 24) * 60 + g('minute') };
+  }
+  function hours(code) {
+    var h = (VENDORS[code] && VENDORS[code].office && VENDORS[code].office.hours) || '';
+    var m = h.match(/(\d{1,2}):(\d{2})\s*(AM|PM)\s*[-\u2013]\s*(\d{1,2}):(\d{2})\s*(AM|PM)/i);
+    function mins(hh, mm, ap) { hh = +hh % 12; if (/pm/i.test(ap)) hh += 12; return hh * 60 + (+mm); }
+    return m ? { open: mins(m[1], m[2], m[3]), close: mins(m[4], m[5], m[6]) } : { open: 540, close: 1020 };
+  }
+  function workday(w) { var d = new Date(w.y, w.m, w.d), h = holidayOn(d); return d.getDay() !== 0 && d.getDay() !== 6 && !(h && h.closed); }
+  function next(w) { var x = new Date(w.y, w.m, w.d + 1); return { y: x.getFullYear(), m: x.getMonth(), d: x.getDate(), min: 0 }; }
+  function due(ms, code) {
+    var hrs = hours(code), w = wall(ms, code), need = hrs.close - hrs.open;
+    for (var g = 0; g < 30; g++) {
+      if (!workday(w) || w.min >= hrs.close) { w = next(w); w.min = hrs.open; continue; }
+      if (w.min < hrs.open) w.min = hrs.open;
+      if (need <= hrs.close - w.min) { w.min += need; return w; }
+      need -= hrs.close - w.min; w = next(w); w.min = hrs.open;
+    }
+    return w;
+  }
+  function key(w) { return ((w.y * 12 + w.m) * 32 + w.d) * 1440 + w.min; }
+  function nowMs() { return window.__milesNow ? +new Date(window.__milesNow) : Date.now(); }
+  var DAYS = { en: ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'], es: ['domingo','lunes','martes','mi\u00e9rcoles','jueves','viernes','s\u00e1bado'] };
+  var MON = { en: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], es: ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'] };
+  function label(w) {
+    var l = es() ? 'es' : 'en', h = Math.floor(w.min / 60), m = w.min % 60, ap = h >= 12 ? 'PM' : 'AM', hh = h % 12 || 12;
+    var day = DAYS[l][new Date(w.y, w.m, w.d).getDay()];
+    return l === 'es' ? day + ' ' + w.d + ' ' + MON.es[w.m] + ' a las ' + hh + ':' + (m < 10 ? '0' : '') + m + (ap === 'AM' ? ' a. m.' : ' p. m.')
+                      : day + ', ' + MON.en[w.m] + ' ' + w.d + ' at ' + hh + ':' + (m < 10 ? '0' : '') + m + ' ' + ap;
+  }
+  function ago(ms) {
+    var mins = Math.max(0, Math.round((nowMs() - ms) / 60000)), e = es();
+    if (mins < 60) return e ? 'hace ' + mins + ' min' : mins + ' min ago';
+    var h = Math.round(mins / 60); if (h < 24) return e ? 'hace ' + h + ' h' : h + (h === 1 ? ' hour ago' : ' hours ago');
+    var d = Math.round(h / 24); return e ? 'hace ' + d + (d === 1 ? ' día' : ' días') : d + (d === 1 ? ' day ago' : ' days ago');
+  }
+  function update(id, patch) { var l = load(); l.forEach(function (r) { if (r.id === id) Object.assign(r, patch); }); save(l); }
+
+  function card(req, code) {
+    var box = document.createElement('div'); box.className = 'miles-request-card';
+    var sentW = wall(req.sentAt, code), base = Math.max(req.sentAt, req.followedAt || 0), dueW = due(base, code), overdue = key(wall(nowMs(), code)) >= key(dueW);
+    var p = document.createElement('p');
+    p.textContent = es()
+      ? 'Tu última solicitud (' + req.reason + ') se envió el ' + label(sentW) + ' (' + ago(req.sentAt) + '). Las respuestas llegan por correo; revisa también la carpeta de spam.'
+      : 'Your last request (' + req.reason + ') was sent ' + label(sentW) + ' (' + ago(req.sentAt) + '). Replies come by email, so check your spam folder too.';
+    box.appendChild(p);
+    var note = document.createElement('p'); note.className = 'miles-request-note';
+    if (req.followedAt && !overdue) {
+      note.textContent = es() ? 'Diste seguimiento el ' + label(wall(req.followedAt, code)) + '. Tu oficina ya lo tiene.' : 'You followed up ' + label(wall(req.followedAt, code)) + '. Your office has it.';
+      box.appendChild(note); return box;
+    }
+    if (!overdue) {
+      note.textContent = es() ? 'Tu oficina normalmente responde en 1 día hábil. Si no tienes respuesta para el ' + label(dueW) + ', puedes dar seguimiento aquí.'
+                              : 'Your office usually replies within 1 business day. If you haven\u2019t heard back by ' + label(dueW) + ', you can follow up here.';
+      box.appendChild(note); return box;
+    }
+    var btn = document.createElement('button'); btn.className = 'quick-btn'; btn.type = 'button';
+    btn.textContent = es() ? 'Dar seguimiento a esta solicitud' : 'Follow up on this request';
+    btn.onclick = function () { btn.remove(); box.appendChild(composer(req, code, box)); };
+    box.appendChild(btn); return box;
+  }
+  function composer(req, code, box) {
+    var wrap = document.createElement('div'); wrap.className = 'miles-followup';
+    var ta = document.createElement('textarea'); ta.rows = 3; ta.className = 'modal-textarea';
+    ta.placeholder = es() ? 'Agrega lo que necesites que sepa tu oficina (por ejemplo: sigo esperando respuesta sobre el cargo del 23 nov).' : 'Add anything your office should know (for example: still waiting on the double charge from Nov 23).';
+    var hint = document.createElement('div'); hint.className = 'cf-message-hint'; hint.hidden = true;
+    var send = document.createElement('button'); send.className = 'quick-btn'; send.type = 'button'; send.textContent = es() ? 'Enviar seguimiento' : 'Send follow-up';
+    send.onclick = function () {
+      var t = ta.value.trim();
+      if (!t || (window.MilesFlow && MilesFlow.handoffOnly(t)) || t.split(/\s+/).length < 4) {
+        hint.textContent = es() ? 'Escribe una o dos frases sobre lo que todavía necesitas.' : 'Please add a sentence or two about what you still need.'; hint.hidden = false; return;
+      }
+      send.disabled = true; send.textContent = es() ? 'Enviando…' : 'Sending…';
+      fetch(APPS_SCRIPT_URL, { method: 'POST', body: JSON.stringify({ action: 'followup', submissionId: req.id, region: code, message: t, timestamp: new Date().toISOString() }) })
+        .then(function (r) { return r.json(); })
+        .then(function (b) {
+          if (!b || b.status !== 'success') throw new Error(b && b.error || 'failed');
+          update(req.id, { followedAt: nowMs() });
+          wrap.innerHTML = ''; var ok = document.createElement('p'); ok.className = 'miles-request-note';
+          ok.textContent = es() ? 'Enviado. Tu oficina lo verá junto con tu solicitud original.' : 'Sent. Your office will see it with your original request.';
+          wrap.appendChild(ok);
+          try { var tm = window.milesReplyTiming(code); if (tm) { var t2 = document.createElement('p'); t2.className = 'form-reply-timing'; t2.textContent = '\u23f1 ' + tm; wrap.appendChild(t2); } } catch (e) {}
+        })
+        .catch(function (err) {
+          send.disabled = false; send.textContent = es() ? 'Enviar seguimiento' : 'Send follow-up';
+          hint.textContent = String(err && err.message) === 'too_soon'
+            ? (es() ? 'Ya diste seguimiento hace poco. Tu oficina lo tiene.' : 'You already followed up recently. Your office has it.')
+            : (es() ? 'No se pudo enviar. Intenta de nuevo o toca Talk to Someone.' : 'Couldn\u2019t send. Please try again, or tap Talk to Someone.');
+          hint.hidden = false;
+        });
+    };
+    wrap.append(ta, hint, send); return wrap;
+  }
+  var shown = false;
+  function show(code, force) {
+    if (!code || (shown && !force)) return false;
+    var req = latest(code); if (!req) return false;
+    shown = true;
+    renderMessage('assistant', es() ? 'Sobre tu solicitud anterior:' : 'About your earlier request:', card(req, code));
+    return true;
+  }
+  window.milesAfterOffice = function (code) { show(code, false); };
+  // "Any update on my request?" / "haven't heard back" → show the card again.
+  var STATUS = /(update on my (request|message)|any update|haven'?t heard back|have not heard back|status of my (request|message)|did you get my (message|request)|follow ?up on my|still waiting|no one (has )?(replied|responded|got back))/i;
+  var baseSend = window.sendMessage;
+  window.sendMessage = function () {
+    var t = (document.getElementById('userInput') || {}).value || '';
+    var r = baseSend.apply(this, arguments);
+    if (STATUS.test(t) && window.userRegion && latest(window.userRegion)) setTimeout(function () { show(window.userRegion, true); }, 1500);
+    return r;
+  };
+})();
+</script>
+<style>
+.miles-request-card { margin-top:8px; padding:10px 12px; border-radius:12px; background:rgba(15,64,106,0.06); border:1px solid rgba(15,64,106,0.18); font-size:14px; line-height:1.45; }
+.miles-request-card p { margin:0 0 6px; } .miles-request-note { color:#0F406A; font-weight:600; }
+.miles-followup textarea { width:100%; box-sizing:border-box; margin:6px 0; font-size:16px; }
+@media (prefers-color-scheme: dark) { .miles-request-card { background:rgba(255,255,255,0.06); border-color:rgba(255,255,255,0.15); } .miles-request-note { color:#C0C8D4; } }
+</style>
 </body>
 </html>
