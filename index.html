@@ -6007,8 +6007,27 @@ var CARD_ANSWERS = [
  { k: ["when maintenance is due","know when maintenance","know when to get the maintenance","when to get the maintenance","when to get maintenance","when to do maintenance","when to do the maintenance","when to get an oil change","when to get oil change","when to get my oil changed","when is maintenance due","when is my maintenance due","when do i need maintenance","when does my car need maintenance","when does the car need maintenance","when is my next maintenance","when is my next oil change","know when to get an oil change","when do i get an oil change","when is service due","when is my service due","maintenance schedule","how do i know when my car needs service"],
    a: "Flexdrive tracks your car\u2019s maintenance schedule and will let you know through the app when service is due. You can ignore a general \u201cMaintenance Due\u201d message on the dashboard.\n\nWhen it\u2019s time, take the car to an approved vendor and tell them \u201cThis is a Flexdrive vehicle.\u201d A warning or check engine light is different: get that looked at by an approved vendor as soon as possible.\n\nAsk me \u201capproved vendors\u201d to see the shops near you.", topic: "Maintenance schedule" },
 
+ // Nov 30 2026: from Unmatched / Escalation logs Nov 17-30.
+ { k: ["didn't complete my minimum","didn't complete my 20","couldn't complete my minimum","didn't make my minimum","won't make my minimum","won't make the 20","missed my minimum","missed the ride minimum","didn't meet the minimum","didn't meet my minimum","can't meet the minimum","couldn't meet my minimum","not complete my minimum"],
+   a: "If a car problem, repair or tow kept you from driving, tap Talk to Someone, choose \u201cCredit for days I couldn\u2019t drive,\u201d and include which days and what happened. Your office will review it.", topic: "Credit request" },
+
+ { k: ["upload a video","send a video","upload video","send video","attach a video","attach video"],
+   a: "The form takes photos and screenshots, not videos. Tap Talk to Someone, add a few photos or screenshots, and mention in your message that you also have a video. Your office will reply with how to send it.", topic: "Contact info / phone number / how to reach Flexdrive" },
+
+ { k: ["6 hour break","6 hourbreak","6-hour break","six hour break","mandatory break","required break","locked out for a break"],
+   a: "That\u2019s Lyft\u2019s required break after a long stretch of driving, so Flexdrive can\u2019t lift it. Miles you drive while offline count as personal miles. If you think you were charged miles unfairly, tap Talk to Someone and include the date.", topic: "Lyft app issue / earnings problem" },
+
+ { k: ["software update","needs an update","system update","infotainment update","update the software"],
+   a: "Your office arranges software updates. Tap Talk to Someone, choose \u201cCar problem, maintenance or repair,\u201d and include your license plate and what the car is showing.", topic: "Maintenance / repair" },
+
+ { k: ["report a driver","report another driver","report an unsafe driver","unsafe driver","driver arguing","road rage"],
+   a: "If anyone is in danger, call 911. To report another Lyft driver, open the Lyft app and use Help to report that ride. For a driver on the road who isn\u2019t on Lyft, contact local police on their non-emergency line. If your Flexdrive car was damaged, report it in the Lyft Driver app as an accident.", topic: "Safety report" },
+
+ { k: ["problemas con el carro","problema con el carro","problemas con mi carro","problema con mi carro","mi carro tiene un problema","el carro no funciona","el carro no prende"],
+   a: "Si es una emergencia o el carro no arranca, llama a la asistencia en carretera de Holman: (833) 274-5938. Para otros problemas, toca Support \u2192 Talk to Someone, elige \u201cCar problem, maintenance or repair\u201d y describe qué le pasa al carro.", topic: "Maintenance / repair" },
+
  // Nov 16 2026: from Unmatched / Escalation logs Nov 13-16.
- { k: ["send a message to staff","message to staff","message the staff","message my office","message the office","get a message to","send a message to","message flexdrive","message to flexdrive","report a problem with my rental","report problem with rental","report a problem with the rental","report a problem with my car"],
+ { k: ["send a message to staff","send this to the team","send this mail","send this email","send to the team","send this to my office","send this message to","message to staff","message the staff","message my office","message the office","get a message to","send a message to","message flexdrive","message to flexdrive","report a problem with my rental","report problem with rental","report a problem with the rental","report a problem with my car"],
    a: "I can send a message to your rental office for you. Tap Talk to Someone, tell them what\u2019s going on, and they\u2019ll reply by email.", topic: "Contact info / phone number / how to reach Flexdrive" },
 
  { k: ["send a photo","send photos","send pictures","send a picture","upload a photo","upload photos","attach a photo","attach photos"],
@@ -6852,7 +6871,7 @@ var CARD_ANSWERS = [
  a: "Urgent: oil pressure, engine temperature, brake, battery, airbag, and ABS lights. These require immediate attention — do not continue driving. Call Holman at (833) 274-5938 if unsafe.", topic: "Dashboard warning lights" },
 
  // Maintenance
- { k: ["what do i say at the shop","what to tell vendor","what to say maintenance shop","tell shop what"],
+ { k: ["what do i say at the shop","what do i tell them","what do i tell the shop","what to tell vendor","what to say maintenance shop","tell shop what"],
  a: "Always say 'This is a Flexdrive vehicle' when you arrive — in person or in the appointment notes. This routes billing to Flexdrive, not you.", topic: "Oil change / maintenance location" },
 
  // EV
@@ -7328,7 +7347,7 @@ function findCardAnswer(text) {
    return { a: "I can send a message to your rental office for you. Tap Talk to Someone, tell them what\u2019s going on, and they\u2019ll reply by email.", topic: "Contact info / phone number / how to reach Flexdrive" };
  }
  // Whole-message rental requests ("Rental", "Car rental", "Booking"): logged unmatched in SFO Oct-Nov 2026.
- if (!isUnstaffed(userRegion) && /^(car rental|rental|rent|renting|renting a car|rent a car|booking|book a car|book a rental|get a rental|would like to get (a )?rental|i would like (to get )?a rental|i want a rental|i want to rent( a car)?|i would like to rent( a car)?|new rental|how do i rent( a car)?)[.!? ]*$/.test(lower)) {
+ if (!isUnstaffed(userRegion) && /^(need (a )?rental|rent me a car|(can i )?(see|browse) available cars|available cars|car options|what cars (do you have|are available)|car rental|rental|rent|renting|renting a car|rent a car|booking|book a car|book a rental|get a rental|would like to get (a )?rental|i would like (to get )?a rental|i want a rental|i want to rent( a car)?|i would like to rent( a car)?|new rental|how do i rent( a car)?)[.!? ]*$/.test(lower)) {
    return { a: "Flexdrive rentals are set up through the Lyft Driver App, and your Lyft earnings go toward the weekly rental cost first. Ask me about what you need to rent, picking up your car, or what\u2019s included.", showVendorBtn: false, sendMsgBtn: false, topic: "What is Flexdrive / Express Drive" };
  }
  for (var i = 0; i < CARD_ANSWERS.length; i++) {
@@ -8967,6 +8986,12 @@ function submitContactForm() {
     alert('Please fill in all required fields.');
     return;
   }
+  // Nov 30 2026: a message must say what the renter needs. "Talk to someone" or one or two words
+  // can't be answered without a back-and-forth, so the form asks for a sentence or two first.
+  if (window.milesMessageTooVague && window.milesMessageTooVague(message, reason, files.length)) {
+    window.milesShowMessageHint(reason);
+    return;
+  }
   // Check required attachment
   var attachCfg = ATTACH_CONFIG[reason];
   if (attachCfg && attachCfg.required && files.length === 0 && reason !== 'Vehicle drop-off') {
@@ -9869,9 +9894,11 @@ function clearAttachment() {
   // Contact form pre-fill: only the driver's latest question or tapped topic. Office setup and
   // bare replies like "yes" / "ok" are skipped so the team sees the actual issue.
   var ACK = /^(yes|yeah|yep|no|nope|ok|okay|sure|thanks|thank you|s[ií]|no gracias|gracias)[.!?\s]*$/i;
+  // Nov 30 2026: handoff phrases say nothing about the problem, so they never prefill the form message.
+  var HANDOFF_ONLY = /^((i (want|need|would like) to )?(talk|speak|chat)( to| with)? (someone|somebody|a (person|human|rep|representative|agent|live agent)|an agent|support|my office|the office|flexdrive)|(live )?agents?|(a )?(human|person|representative|rep|customer service|support|help|i need help|need help|still need help|contact (my |the )?(office|flexdrive)( office)?|call me|please call( me)?|email me|hablar con alguien|necesito ayuda|ayuda))[.!?\s]*$/i;
   function requestContext(log) {
     var turns = log.filter(function (m) { return m.role === 'user' && m.context !== 'office' && String(m.text || '').trim(); });
-    for (var i = turns.length - 1; i >= 0; i--) { if (!ACK.test(String(turns[i].text).trim())) return String(turns[i].text).trim(); }
+    for (var i = turns.length - 1; i >= 0; i--) { var t = String(turns[i].text).trim(); if (!ACK.test(t) && !HANDOFF_ONLY.test(t)) return t; }
     return '';
   }
   function cleanHelpText(text) {
@@ -9898,7 +9925,7 @@ function clearAttachment() {
     }
     return (output + escape(text.slice(cursor))).replace(/\n/g, '<br>');
   }
-  root.MilesFlow = { history: history, requestContext: requestContext, acknowledged: acknowledged, linkify: linkify, cleanHelpText: cleanHelpText };
+  root.MilesFlow = { handoffOnly: function (t) { return HANDOFF_ONLY.test(String(t || '').trim()); }, history: history, requestContext: requestContext, acknowledged: acknowledged, linkify: linkify, cleanHelpText: cleanHelpText };
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
 <script>
@@ -11325,6 +11352,52 @@ function clearAttachment() {
       return r;
     };
   }
+})();
+</script>
+<style>
+.cf-message-hint { margin-top:8px; padding:10px 12px; border-radius:10px; background:#FFF1F0; border:1.5px solid #D93025; color:#8A1C12; font-size:14px; line-height:1.4; }
+.cf-message-hint[hidden] { display:none; }
+</style>
+<script>
+// MESSAGE DETAIL (Nov 30 2026): teams were getting requests that only said "Talk to someone",
+// which takes an extra round of messages before anyone can help.
+(function () {
+  var msg = document.getElementById('cf-message');
+  if (!msg) return;
+  var hint = document.createElement('div');
+  hint.id = 'cf-message-hint'; hint.className = 'cf-message-hint'; hint.hidden = true; hint.setAttribute('role', 'alert');
+  msg.insertAdjacentElement('afterend', hint);
+  var EXAMPLES = {
+    'Billing question': ['which charge, the amount and the date', 'qué cargo, el monto y la fecha'],
+    'Fee dispute': ['which fee, the amount and why it looks wrong', 'qué cargo, el monto y por qué parece incorrecto'],
+    'Credit request': ['which days you couldn\u2019t drive and why', 'qué días no pudiste manejar y por qué'],
+    'Bonus or discount': ['which bonus or discount and which week', 'qué bono o descuento y de qué semana'],
+    'Maintenance / repair': ['what\u2019s wrong with the car and your license plate', 'qué le pasa al carro y tu placa'],
+    'App notice / warning': ['what the notice in your app says', 'qué dice el aviso en tu app'],
+    'Vehicle swap / replacement request': ['why you need a different car', 'por qué necesitas otro carro'],
+    'Extension request': ['how long you need and why', 'cuánto tiempo necesitas y por qué']
+  };
+  function words(t) { return String(t || '').trim().split(/\s+/).filter(Boolean).length; }
+  window.milesMessageTooVague = function (text, reason, fileCount) {
+    var t = String(text || '').trim();
+    if (!t) return false; // empty is handled by the required-field check
+    var generic = window.MilesFlow && MilesFlow.handoffOnly ? MilesFlow.handoffOnly(t) : false;
+    if (generic) return true;
+    if (fileCount > 0) return false;           // a photo or document explains the request
+    return words(t) < 4;
+  };
+  window.milesShowMessageHint = function (reason) {
+    var es = window.milesLang === 'es';
+    var ex = (EXAMPLES[reason] || ['what happened and what you need', 'qué pasó y qué necesitas'])[es ? 1 : 0];
+    hint.textContent = es
+      ? 'Cuéntale a tu oficina qué necesitas en una o dos frases, por ejemplo: ' + ex + '. Así pueden ayudarte en la primera respuesta.'
+      : 'Please tell your office what you need in a sentence or two, for example: ' + ex + '. That way they can help you in their first reply.';
+    hint.hidden = false;
+    try { msg.focus(); msg.scrollIntoView({ block: 'center' }); } catch (e) {}
+  };
+  msg.addEventListener('input', function () { if (!hint.hidden && !window.milesMessageTooVague(msg.value, '', 0)) hint.hidden = true; });
+  var baseOpen = window.openContactModal;
+  if (typeof baseOpen === 'function') window.openContactModal = function () { hint.hidden = true; return baseOpen.apply(this, arguments); };
 })();
 </script>
 </body>
