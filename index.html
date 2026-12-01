@@ -1929,6 +1929,7 @@ html, body { background:#0F406A; }
 .miles-dropoff-row.miles-handoff-actions { margin-top:8px; }
 @media (prefers-reduced-motion: reduce) { .msg-row .answer-feedback { transition:none; } }
 
+  .miles-en-label { font-size:12px; color:#7D868C; margin:4px 0 0 44px; }
 </style>
 </head>
 <body>
@@ -11803,7 +11804,20 @@ function clearAttachment() {
     try {
       if (window.milesLang === 'es' && ES[topic] && (!lastShown[topic] || Date.now() - lastShown[topic] > 30000)) {
         lastShown[topic] = Date.now();
-        setTimeout(function () { renderMessage('assistant', 'En español:\n\n' + ES[topic]); }, 900);
+        setTimeout(function () {
+          renderMessage('assistant', ES[topic]);
+          // Spanish first: move it right after the renter's message, above the English answer.
+          try {
+            var area = document.getElementById('chatArea') || document.querySelector('.chat-area');
+            var rows = area ? area.querySelectorAll('.msg-row') : [];
+            var es = rows[rows.length - 1], users = area.querySelectorAll('.msg-row.user'), lastUser = users[users.length - 1];
+            if (es && lastUser && lastUser.nextSibling && lastUser.nextSibling !== es) {
+              area.insertBefore(es, lastUser.nextSibling);
+              var label = document.createElement('div'); label.className = 'miles-en-label'; label.textContent = 'In English:';
+              if (es.nextSibling) area.insertBefore(label, es.nextSibling);
+            }
+          } catch (e) {}
+        }, 900);
       }
     } catch (e) {}
     return r;
