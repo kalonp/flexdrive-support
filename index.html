@@ -1930,6 +1930,9 @@ html, body { background:#0F406A; }
 @media (prefers-reduced-motion: reduce) { .msg-row .answer-feedback { transition:none; } }
 
   .miles-en-label { font-size:12px; color:#7D868C; margin:4px 0 0 44px; }
+  .answer-feedback-visible { display:flex; align-items:center; flex-wrap:wrap; gap:6px 8px; margin:6px 0 0; font-size:13px; color:#5C6670; }
+  .answer-feedback-visible .miles-feedback-choice { padding:4px 14px; border-radius:999px; border:1.5px solid #0F406A; background:transparent; color:#0F406A; font-weight:600; font-size:13px; cursor:pointer; }
+  @media (prefers-color-scheme: dark) { .answer-feedback-visible { color:#C0C8D4; } .answer-feedback-visible .miles-feedback-choice { border-color:#C0C8D4; color:#E8ECF0; } }
 </style>
 </head>
 <body>
@@ -2724,7 +2727,7 @@ var KNOWLEDGE_BASE = [
  },
  {
  topic: "Damage charges / not at fault",
- keywords: ["why am i being charged for damage", "damage charges", "damage charge", "not my fault", "fault", "deductible", "subrogation", "other driver", "damage fee", "why am I paying", "charged for damage", "damage bill", "damage invoice", "damage assessment", "damage cost", "how much will damage cost", "damage responsibility", "who pays for damage", "repair cost", "body damage", "panel damage", "bumper damage", "door damage", "damage repair", "charged for someone else's fault", "other driver was at fault", "not responsible for damage"],
+ keywords: ["damage i didn't do", "damage i didnt do", "damage i didn't cause", "charged for damage", "charged me for damage", "damage charge", "damage that was already there", "pre-existing damage", "damage was already", "why am i being charged for damage", "damage charges", "damage charge", "not my fault", "fault", "deductible", "subrogation", "other driver", "damage fee", "why am I paying", "charged for damage", "damage bill", "damage invoice", "damage assessment", "damage cost", "how much will damage cost", "damage responsibility", "who pays for damage", "repair cost", "body damage", "panel damage", "bumper damage", "door damage", "damage repair", "charged for someone else's fault", "other driver was at fault", "not responsible for damage"],
  showTalkBtn: true,
  response: "Under the Flexdrive rental agreement, damage fees are based on your protection plan and apply regardless of fault:\n\n- Without CDW: up to $1,000 deductible + up to $1,000 for glass damage\n- With CDW: your deductible, glass, flat tires, and towing are covered\n\nChargeable damage is assessed at the time of vehicle inspection and is determined by our team. Do not attempt to repair any damage on your own.\n\nNote: A pre-rental inspection is completed with you before your contract is signed, marking any pre-existing damage. After the contract is signed, you are responsible for any new damage to the vehicle.\n\nIf the accident was caused by another party, a subrogation process may be pursued to recover costs from the at-fault party. If that process is successful, eligible fees may be reimbursed — but this takes time and is not guaranteed.\n\nWe recommend visiting our office so we can review your account and walk you through your options in detail."
  },
@@ -6004,6 +6007,14 @@ function resolveMarketText(text) {
 }
 
 var CARD_ANSWERS = [
+ { k: ["change in my rental contract","change in the rental contract","change to my rental contract","change to the rental agreement","contract change","contract changed","rental contract change","agreement changed","agreement change","new terms","updated agreement","agreement update","updated rental agreement","terms changed","rental agreement changed","new rental agreement","notification about my contract","notice about my contract","notification about the rental agreement","notice about the rental agreement","email about the rental agreement","cambio en el contrato","cambio en mi contrato","nuevo contrato","el contrato cambio"],
+   a: "Flexdrive updated its rental agreement on November 16, 2026. You can read the current version anytime here: https://www.flexdrive.com/rental-agreement\n\nUnder the agreement, continuing to rent after an update means the new terms apply. If you have a question about how a change affects your rental, tap Talk to Someone and tell your office which part you\u2019re asking about.", showTalkBtn: true, topic: "Rental agreement update" },
+
+
+ { k: ["key fob battery","fob battery","key battery","key fob is dead","key fob not working","fob not working","fob is dead","key fob dead"],
+   a: "If the key fob battery is low or the fob stopped working, tap Talk to Someone, choose \u201cCar problem, maintenance or repair,\u201d and your office will tell you how to get it replaced. If you\u2019re locked out or the car won\u2019t start, call Holman 24/7 at (833) 274-5938.", showTalkBtn: true, topic: "Car problem" },
+
+
  // Nov 13 2026: how renters find out maintenance is due (wording from the Dashboard maintenance light answer).
  { k: ["how will i know when","due for an oil change","due for oil change","when is my oil change due","when is maintenance due","tire rotation due","do you notify me","notify me when","when maintenance is due","know when maintenance","know when to get the maintenance","when to get the maintenance","when to get maintenance","when to do maintenance","when to do the maintenance","when to get an oil change","when to get oil change","when to get my oil changed","when is maintenance due","when is my maintenance due","when do i need maintenance","when does my car need maintenance","when does the car need maintenance","when is my next maintenance","when is my next oil change","know when to get an oil change","when do i get an oil change","when is service due","when is my service due","maintenance schedule","how do i know when my car needs service"],
    a: "Flexdrive tracks your car\u2019s maintenance schedule and will let you know through the app when service is due. You can ignore a general \u201cMaintenance Due\u201d message on the dashboard.\n\nWhen it\u2019s time, take the car to an approved vendor and tell them \u201cThis is a Flexdrive vehicle.\u201d A warning or check engine light is different: get that looked at by an approved vendor as soon as possible.\n\nAsk me \u201capproved vendors\u201d to see the shops near you.", topic: "Maintenance schedule" },
@@ -6017,7 +6028,7 @@ var CARD_ANSWERS = [
  { k: ["car color","color of my car","wrong color","color is wrong","color in the app","color is incorrect","color incorrect","shows the wrong color","change color of car","picture of my car in the app","photo of my car in the app","car picture in the app","generic picture","white generic picture","riders see the wrong car","wrong car in the app","wrong car picture","vehicle color"],
    a: "If your car\u2019s color or picture in the Lyft app is wrong, your office can update it. Tap Talk to Someone, choose \u201cSend a receipt, photos or documents,\u201d and attach a clear photo of the whole car, or tell them the correct color.", showTalkBtn: true, topic: "Car color / photo in app" },
 
- { k: ["need more time to pay","more time to pay","extension to pay","extension on my payment","extension on my bill","extension on my balance","can i pay later","pay next week","can't pay this week","cant pay this week","can't pay my rental this week","late on my payment"],
+ { k: ["pay the rest","pay the remaining","pay the balance on","pay on the 1st","pay on the first","pay it on friday","pay the rest on","need more time to pay","more time to pay","extension to pay","extension on my payment","extension on my bill","extension on my balance","can i pay later","pay next week","can't pay this week","cant pay this week","can't pay my rental this week","late on my payment"],
    a: "Rental charges are due each week, and an unpaid balance can lead to a \u201creturn your vehicle\u201d message in the app. Foundever accepts partial payments while your rental is active: (972) 936-8999, Monday\u2013Saturday, 7:00 AM\u20139:00 PM CST. To pay now: Lyft App \u2192 Account \u2192 Pay and Tax Info \u2192 Pay Now. If you need more time, tap Talk to Someone, choose \u201cQuestion about a charge,\u201d and tell your office how much you can pay and when.", showTalkBtn: true, topic: "Payment extension" },
 
  { k: ["more time for maintenance","more time for my maintenance","extension for maintenance","maintenance extension","extend my maintenance","more time for inspection","more time for my inspection","more time for the inspection","inspection extension","extension for inspection","extension on my inspection","extend my inspection","can't get maintenance done","can't make my maintenance","appointment is after the due date"],
@@ -6040,6 +6051,18 @@ var CARD_ANSWERS = [
 
  { k: ["itemized","breakdown of my balance","breakdown of my charges","what do i owe","report of my balance","outstanding balance report","list of charges"],
    a: "To see each charge: Lyft Driver App \u2192 Main Menu \u2192 Account \u2192 Express Drive billing history. It lists charges and credits by week. If something\u2019s unclear, tap Talk to Someone, choose \u201cQuestion about a charge,\u201d and ask your office for an itemized breakdown.", showTalkBtn: true, topic: "Itemized balance" },
+
+ { k: ["still shows as active","still shows in my app","still in my app","still on my app","take the car off my app","remove the car from my app","take it off my app","off my app","car is still active","rental still active","still active in my"],
+   a: "If your car was returned, towed or picked up but still shows as active in the Lyft app, your office has to close the rental. Tap Talk to Someone, choose \u201cReturn my car (Drop-off),\u201d and include your license plate and the date the car left your hands. Charges are adjusted back to the date the car was returned to Flexdrive.", showTalkBtn: true, topic: "Car still active in app" },
+
+ { k: ["won't charge","wont charge","will not charge","not charging","can't charge","cant charge","charging port","port is broken","charger won't fit","charger doesn't fit","charge at level 3","level 3 charger","fast charger won't","stops charging"],
+   a: "Try a different charger or network first. If the car won\u2019t charge anywhere, or the charging port is damaged, call Holman 24/7 at (833) 274-5938 so you aren\u2019t stranded, then tap Talk to Someone, choose \u201cEV or charging help,\u201d and include your license plate and what happens when you plug in. Your office will set up the repair or next steps.", showTalkBtn: true, topic: "EV won't charge" },
+
+ { k: ["lyft comfort","comfort eligible","qualifies for comfort","qualify for comfort","bigger car","larger car","bigger vehicle","larger vehicle","upgrade my car","upgrade my rental","upgrade my vehicle","different type of car","an suv"],
+   a: "Flexdrive doesn\u2019t swap cars by preference; swaps are only for remarketing or a serious mechanical problem confirmed by an approved vendor. If you want a different type of car (for example, one that qualifies for Lyft Comfort), you can return your current car and rent another when one is available. Tap Talk to Someone to ask your office what\u2019s available.", showTalkBtn: true, topic: "Swaps" },
+
+ { k: ["is there a vendor in","is there a shop in","any vendors near","any shops near","any vendors in","any shops in","vendor in another","closer to me","shop closer","vendor closer","shop near me","vendor near me","near my house","another city"],
+   a: "I show the approved vendors for your office\u2019s area. To find an approved shop closer to you, open the Lyft Driver App \u2192 Vehicles and Devices \u2192 Schedule Preventive Maintenance, or tap Talk to Someone and tell your office where you are. Always say \u201cThis is a Flexdrive vehicle\u201d when you book.", topic: "Oil change / maintenance location" },
 
  // Nov 30 2026: from Unmatched / Escalation logs Nov 17-30.
  { k: ["didn't complete my minimum","didn't complete my 20","couldn't complete my minimum","didn't make my minimum","won't make my minimum","won't make the 20","missed my minimum","missed the ride minimum","didn't meet the minimum","didn't meet my minimum","can't meet the minimum","couldn't meet my minimum","not complete my minimum"],
@@ -10191,16 +10214,22 @@ function clearAttachment() {
   // Topics are an explicit Help action, never an unsolicited reply footer.
   window.appendQuickActions=function() {};
   // One feedback surface for the latest answer, whether scripted or AI-generated.
+  // Dec 2026: visible one-tap "Did this answer your question?" under the latest answer, until the
+  // renter answers once in this chat (the collapsed "Give feedback" link was almost never opened).
   window.milesAnswerFeedback=function(bubble,onRating) {
-    if (!bubble) return;
+    if (!bubble || window.__milesRated) return;
     document.querySelectorAll('.answer-feedback').forEach(function(el){el.remove();});
-    var controls=document.createElement('details');controls.className='answer-feedback';
-    var summary=document.createElement('summary');summary.textContent='Give feedback';controls.appendChild(summary);
-    ['Helpful','Needs correction'].forEach(function(rating){
-      var button=document.createElement('button');button.type='button';button.className='miles-feedback-choice';button.textContent=rating;
+    var es=window.milesLang==='es';
+    var controls=document.createElement('div');controls.className='answer-feedback answer-feedback-visible';
+    var q=document.createElement('span');q.className='answer-feedback-q';q.textContent=es?'¿Te ayudó esta respuesta?':'Did this answer your question?';controls.appendChild(q);
+    [['Helpful',es?'Sí':'Yes'],['Needs correction','No']].forEach(function(pair){
+      var button=document.createElement('button');button.type='button';button.className='miles-feedback-choice';button.textContent=pair[1];
       button.onclick=function(){
+        window.__milesRated=true;
         controls.querySelectorAll('button').forEach(function(b){b.disabled=true;});
-        onRating(rating,controls);
+        onRating(pair[0],controls);
+        if (pair[0]!=='Helpful') controls.textContent=es?'Gracias. Toca Talk to Someone cuando quieras y tu oficina te ayudará.':'Thanks. Tap Talk to Someone any time and your office will help.';
+        else controls.textContent=es?'¡Gracias!':'Thanks for letting us know!';
       };
       controls.appendChild(button);
     });
@@ -11016,6 +11045,8 @@ function clearAttachment() {
     var base=window[name]; if (typeof base!=='function') return;
     window[name]=function(text) {
       if (typeof text!=='string') return base.apply(this,arguments);
+      // Dec 2026: try the renter's exact words first when they name a specific part ("key fob battery").
+      if (/\b(fob|charging port|charger)\b/i.test(text)) { var exact=base.apply(this,arguments); if (exact) return exact; }
       var canon=R.slangPhrase(text);
       return (canon && base.call(this, canon)) || base.apply(this,arguments);
     };
@@ -11794,6 +11825,9 @@ function clearAttachment() {
     "Rental eligibility": "Tu oficina decide si puedes volver a rentar. Toca Talk to Someone, elige \u201cAccount, deactivation or renting again\u201d y explica por qué terminó tu última renta. Después de un accidente, adjunta la carta de Mobilitas que dice que no tuviste la culpa, si la tienes.",
     "Upload documents": "Para enviar un recibo, el formulario de inspección u otros documentos, toca Talk to Someone, elige \u201cSend a receipt, photos or documents\u201d y adjunta una foto clara. Tu oficina actualizará tu registro.",
     "Itemized balance": "Para ver cada cobro: app Lyft Driver \u2192 Main Menu \u2192 Account \u2192 Express Drive billing history. Ahí aparecen los cobros y créditos por semana. Si algo no está claro, toca Talk to Someone, elige \u201cQuestion about a charge\u201d y pide a tu oficina un desglose.",
+    "Car still active in app": "Si devolviste el carro, o lo remolcaron o lo recogieron, pero todavía aparece activo en la app de Lyft, tu oficina tiene que cerrar la renta. Toca Talk to Someone, elige \u201cReturn my car (Drop-off)\u201d e incluye tu placa y la fecha en que dejaste de tener el carro. Los cobros se ajustan a la fecha en que el carro regresó a Flexdrive.",
+    "EV won't charge": "Primero prueba otro cargador u otra red. Si el carro no carga en ningún lado, o el puerto de carga está dañado, llama a Holman 24/7 al (833) 274-5938 para no quedarte varado, y luego toca Talk to Someone, elige \u201cEV or charging help\u201d e incluye tu placa y qué pasa al conectarlo. Tu oficina organizará la reparación o los siguientes pasos.",
+    "Rental agreement update": "Flexdrive actualizó su contrato de renta el 16 de noviembre de 2026. Puedes leer la versión actual aquí: https://www.flexdrive.com/rental-agreement\n\nSegún el contrato, si sigues rentando después de una actualización, aplican los nuevos términos. Si tienes una pregunta sobre cómo un cambio afecta tu renta, toca Talk to Someone y dile a tu oficina sobre qué parte preguntas.",
     "Credit request": "Si un problema del carro, una reparación o una grúa no te dejó manejar, toca Talk to Someone, elige \u201cCredit for days I couldn\u2019t drive\u201d e incluye qué días fueron y qué pasó. Tu oficina lo revisará."
   };
   var lastShown = {};
@@ -11821,6 +11855,105 @@ function clearAttachment() {
       }
     } catch (e) {}
     return r;
+  };
+})();
+</script>
+<script>
+// NEAREST VENDORS (Dec 2026). "Is there a vendor in San Jose?", "a shop closer to me", "oil change near 95814":
+// show the approved shops in or near that place from ANY office's list; if none, ask for a city/ZIP or
+// point them to the office areas. Vendor data has no coordinates, so "near" = same city, a known nearby
+// city (METRO below), or the same ZIP-code area.
+(function () {
+  var METRO = { // place -> vendor cities nearby (only where Flexdrive already lists approved shops)
+    'sacramento': ['citrus heights','rocklin'], 'elk grove': ['citrus heights','rocklin'], 'roseville': ['rocklin','citrus heights'], 'folsom': ['citrus heights','rocklin'],
+    'oakland': ['san leandro'], 'berkeley': ['san leandro'], 'hayward': ['san leandro'], 'fremont': ['san leandro','san jose'],
+    'san francisco': ['daly city'], 'sf': ['daly city'], 'palo alto': ['cupertino','san jose'], 'mountain view': ['cupertino','san jose'], 'sunnyvale': ['cupertino','san jose'], 'santa clara': ['san jose','cupertino'],
+    'irvine': ['tustin','orange','garden grove'], 'anaheim': ['orange','garden grove','yorba linda'], 'santa ana': ['tustin','orange','garden grove'], 'orange county': ['tustin','orange','garden grove','yorba linda'],
+    'huntington beach': ['garden grove'], 'costa mesa': ['tustin','garden grove'], 'fullerton': ['yorba linda','orange'], 'mission viejo': ['tustin','orange'], 'lake forest': ['tustin','orange']
+  };
+  function norm(t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim(); }
+  var STATES = /\b(ca|california|or|oregon|wa|washington|tx|texas|az|arizona|co|colorado|ga|georgia|il|illinois|oh|ohio|md|maryland|ma|nc|pa|va|wi|dc)$/;
+  var INDEX = null;
+  function index() {
+    if (INDEX) return INDEX; INDEX = [];
+    Object.keys(VENDORS).forEach(function (code) {
+      (VENDORS[code].vendors || []).forEach(function (v) {
+        var parts = String(v.address || '').split(','), zipM = String(v.address || '').match(/\b(\d{5})\b/);
+        var city = parts.length >= 3 ? parts[parts.length - 2] : (parts[1] || '');
+        city = norm(city).replace(/\b\d{5}\b/, '').trim().replace(STATES, '').trim();
+        INDEX.push({ v: v, code: code, city: city, zip: zipM ? +zipM[1] : 0 });
+      });
+    });
+    return INDEX;
+  }
+  function find(place) {
+    var p = norm(place).replace(/\b\d{5}\b/, '').trim().replace(STATES, '').trim(), zipM = String(place).match(/\b(\d{5})\b/), all = index(), hit;
+    if (p) { hit = all.filter(function (x) { return x.city === p; }); if (hit.length) return { list: hit, how: 'in' }; }
+    if (p && METRO[p]) { hit = all.filter(function (x) { return METRO[p].indexOf(x.city) !== -1; }); if (hit.length) return { list: hit, how: 'near' }; }
+    if (zipM) {
+      var z = +zipM[1];
+      hit = all.filter(function (x) { return x.zip && Math.floor(x.zip / 100) === Math.floor(z / 100); });
+      if (!hit.length) hit = all.filter(function (x) { return x.zip && Math.floor(x.zip / 1000) === Math.floor(z / 1000); });
+      if (hit.length) return { list: hit.sort(function (a, b) { return Math.abs(a.zip - z) - Math.abs(b.zip - z); }).slice(0, 4), how: 'near' };
+    }
+    var code = p ? resolveRegion(p) : null;
+    if (code && VENDORS[code] && VENDORS[code].vendors.length) return { list: VENDORS[code].vendors.map(function (v) { return { v: v, code: code }; }), how: 'area', code: code };
+    return null;
+  }
+  function title(t) { return String(t).replace(/\b\w/g, function (c) { return c.toUpperCase(); }); }
+  function show(place) {
+    var r = find(place), es = window.milesLang === 'es', shown = title(norm(place).replace(STATES, '').trim() || place);
+    if (!r) {
+      renderMessage('assistant', es
+        ? 'No tengo talleres aprobados en ' + shown + '. Elige el área de Flexdrive más cercana y te muestro sus talleres:'
+        : 'I don\u2019t have approved shops listed for ' + shown + '. Pick the Flexdrive area closest to you and I\u2019ll show its approved shops:',
+        renderOfficePicker(function (code) { handleVendorInput(VENDORS[code].regionName); }));
+      return;
+    }
+    var offices = r.list.map(function (x) { return x.code; }).filter(function (c, i, a) { return a.indexOf(c) === i; });
+    var area = offices.map(function (c) { return VENDORS[c].regionName; }).join(' / ');
+    var head = r.how === 'in'
+      ? (es ? 'Talleres aprobados en ' + shown + ' (área de ' + area + '):' : 'Approved shops in ' + shown + ' (' + area + ' area):')
+      : r.how === 'near'
+      ? (es ? 'Los talleres aprobados más cercanos a ' + shown + ' (área de ' + area + '):' : 'Closest approved shops to ' + shown + ' (' + area + ' area):')
+      : (es ? 'Talleres aprobados del área de ' + area + ', la oficina de Flexdrive para ' + shown + ':' : 'Approved shops in the ' + area + ' area, the Flexdrive office that covers ' + shown + ':');
+    var cards = renderVendorCards(r.list.map(function (x) { return x.v; }));
+    if (!(offices.length === 1 && offices[0] === 'PDX')) {   // the PBOT note is only for Portland shops
+      Array.prototype.forEach.call(cards.querySelectorAll('.vendor-notice'), function (n) { if (/PBOT/.test(n.textContent)) n.remove(); });
+    }
+    renderMessage('assistant', head, cards, true);
+    setTimeout(function () {
+      renderMessage('assistant', es
+        ? 'Para ver más talleres aprobados cerca de ti: app Lyft Driver \u2192 Vehicles and Devices \u2192 Schedule Preventive Maintenance.'
+        : 'For more approved shops near you: Lyft Driver App \u2192 Vehicles and Devices \u2192 Schedule Preventive Maintenance.');
+    }, 500);
+    try { logTopic('Oil change / maintenance location'); scheduleFeedbackPrompt(); } catch (e) {}
+  }
+  window.milesShowNearestVendors = show;
+  var SHOPWORD = /\b(vendors?|shops?|mechanics?|oil change|maintenance|tire shop|inspections?|service center|goodyear|repair shop)\b|^(is there|are there)\s+(any|one)\s+(in|near|around)\b/i;
+  var PLACE = /\b(?:in|near|around|by|close to|closer to)\s+([a-z\u00c0-\u017f .'-]{3,40}?|\d{5})\s*(?:area)?[?.!]*$/i;
+  var NEARME = /\b(closer to me|close to me|near me|nearby|closest|closer one|near my (house|home|location))\b/i;
+  var pending = false;
+  var baseSend = window.sendMessage;
+  window.sendMessage = function () {
+    var ui = document.getElementById('userInput'), text = (ui && ui.value || '').trim();
+    try {
+      if (text && !isTyping && typeof userRegion !== 'undefined' && userRegion && !window.__milesReplay) {
+        var place = null, m;
+        if (pending && text.split(/\s+/).length <= 5 && !/\?$/.test(text)) { place = text; }
+        else if (SHOPWORD.test(text) && (m = text.match(PLACE)) && !/\b(me|my|the app|town|person|the office)\b/i.test(m[1])) { place = m[1]; }
+        else if (SHOPWORD.test(text) && /\d{5}/.test(text)) { place = text.match(/\d{5}/)[0]; }
+        if (place || (SHOPWORD.test(text) && NEARME.test(text))) {
+          renderMessage('user', text); try { sessionLog.push({ role: 'user', text: text, time: new Date().toLocaleTimeString() }); } catch (e) {}
+          ui.value = ''; try { cancelFeedbackPrompt(); } catch (e) {}
+          if (place) { pending = false; show(place); }
+          else { pending = true; renderMessage('assistant', window.milesLang === 'es' ? '¿En qué ciudad o código postal estás? Te muestro los talleres aprobados más cercanos.' : 'What city or ZIP code are you near? I\u2019ll show the closest approved shops.'); }
+          return;
+        }
+      }
+      pending = false;
+    } catch (e) {}
+    return baseSend.apply(this, arguments);
   };
 })();
 </script>
