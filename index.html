@@ -2939,7 +2939,7 @@ var KNOWLEDGE_BASE = [
  {
  topic: "Gas / fuel level at return",
  keywords: ["gas", "fuel", "refuel", "tank", "fuel level", "empty", "fill up", "how much gas do i need", "fuel on return", "gas on return", "return with gas", "gas level at return", "gas fee", "refueling fee", "fuel fee", "how full does the tank need to be", "same level as pickup", "gas when returning", "fuel when returning", "fill tank before returning", "gas charge", "fuel charge", "what level was the gas"],
- response: "You must return the vehicle at the same fuel level as when you picked it up. Fuel fees vary by market — prices per 1/4 tank typically range from $18–$25. Check the Lyft Driver App for your market's exact rates.\n\nFor electric vehicles (EVs), return with at least 80% charge to avoid recharging fees:\n- Returned at 80%+ charge: No fee\n- Returned at 20–80% charge: $30\n- Returned below 20% charge: Up to $70 (CA, CO, MD: $30 recharge + $40 admin fee)\n\nOther fees that may apply per the rental agreement (not a complete list — fees may vary by market):\n- Key Fob Replacement: $300\n- Smoke Removal: $300\n- Vehicle Cleaning: $50\n- Excessive Pet Hair Cleaning: $300\n- Vehicle Detail: $150\n- Recovery Fee: $500"
+ response: "You must return the vehicle at the same fuel level as when you picked it up. Refueling fees (from the rental agreement), based on how much less fuel the car has than at pick-up: less than 1/4 tank: $23; 1/4 to 1/2 tank: $46; 1/2 to 3/4 tank: $69; more than 3/4 tank: $92.\n\nFor electric vehicles (EVs), return with at least 80% charge to avoid recharging fees:\n- Returned at 80%+ charge: No fee\n- Returned at 20–80% charge: $30\n- Returned below 20% charge: Up to $70 (CA, CO, MD: $30 recharge + $40 admin fee)\n\nOther fees that may apply per the rental agreement (not a complete list — fees may vary by market):\n- Key Fob Replacement: $300\n- Smoke Removal: $300\n- Vehicle Cleaning: $50\n- Excessive Pet Hair Cleaning: $300\n- Vehicle Detail: $150\n- Recovery Fee: $500"
  },
  {
  topic: "EV / electric vehicle",
@@ -6008,7 +6008,7 @@ function resolveMarketText(text) {
 
 var CARD_ANSWERS = [
  { k: ["change in my rental contract","change in the rental contract","change to my rental contract","change to the rental agreement","contract change","contract changed","rental contract change","agreement changed","agreement change","new terms","updated agreement","agreement update","updated rental agreement","terms changed","rental agreement changed","new rental agreement","notification about my contract","notice about my contract","notification about the rental agreement","notice about the rental agreement","email about the rental agreement","cambio en el contrato","cambio en mi contrato","nuevo contrato","el contrato cambio"],
-   a: "Flexdrive updated its rental agreement on November 16, 2026. You can read the current version anytime here: https://www.flexdrive.com/rental-agreement\n\nUnder the agreement, continuing to rent after an update means the new terms apply. If you have a question about how a change affects your rental, tap Talk to Someone and tell your office which part you\u2019re asking about.", showTalkBtn: true, topic: "Rental agreement update" },
+   a: "Flexdrive updated the Phoenix rental agreement on November 16, 2026. You can read the current version anytime here: https://www.flexdrive.com/rental-agreement\n\nUnder the agreement, continuing to rent after an update means the new terms apply. If you have a question about how a change affects your rental, tap Talk to Someone and tell your office which part you\u2019re asking about.", showTalkBtn: true, topic: "Rental agreement update" },
 
 
  { k: ["key fob battery","fob battery","key battery","key fob is dead","key fob not working","fob not working","fob is dead","key fob dead"],
@@ -6064,6 +6064,24 @@ var CARD_ANSWERS = [
  { k: ["is there a vendor in","is there a shop in","any vendors near","any shops near","any vendors in","any shops in","vendor in another","closer to me","shop closer","vendor closer","shop near me","vendor near me","near my house","another city"],
    a: "I show the approved vendors for your office\u2019s area. To find an approved shop closer to you, open the Lyft Driver App \u2192 Vehicles and Devices \u2192 Schedule Preventive Maintenance, or tap Talk to Someone and tell your office where you are. Always say \u201cThis is a Flexdrive vehicle\u201d when you book.", topic: "Oil change / maintenance location" },
 
+ { k: ["85% charge","% charge","percent charge","charge level","how much charge","battery percentage","battery percent","charge to return","return with charge","charged to 80"],
+   a: "Return an EV with at least 80% charge to avoid a recharging fee. From the rental agreement: 80% or more: no fee; 20\u201380%: $30; below 20%: up to $70 (CA, CO and MD: $30 recharge + $40 admin fee). So 85% is fine.", topic: "Return vehicle / end rental" },
+
+ { k: ["start over","begin again","reset the chat","new conversation","start from the beginning"],
+   a: "Sure, let\u2019s start fresh. What do you need help with? If you picked the wrong office, type \u201cchange office.\u201d", topic: "Start over" },
+
+ { k: ["do they have my email","will they email me","what email will","which email","reply to my email","get back to me by email","do you have my email"],
+   a: "Yes. Your office finds your account from your license plate or VIN and replies to the contact info on your Flexdrive profile. Already sent a request? Check your inbox and spam folder for their reply.", topic: "Response time expectation" },
+
+ { k: ["hold on my account","account on hold","account hold","can't access my account","cant access my account","locked out of my account","account is locked","account locked"],
+   a: "If your Lyft account has a hold or you can\u2019t log in, contact Lyft through Help in the Lyft Driver app; Flexdrive can\u2019t change holds on your Lyft account. If the hold is about an unpaid rental balance, pay it in the Lyft app (Account \u2192 Pay and Tax Info \u2192 Pay Now) or tap Talk to Someone to ask your office.", showTalkBtn: true, topic: "Account hold" },
+
+ { k: ["sooner to pick up","pick up sooner","earlier pick up","earlier pickup","pick up earlier","pickup earlier","walk in to pick up","walk-in pick up","change my pick up","reschedule my pick up","reschedule pickup","move my pickup","anything sooner"],
+   a: "To ask for an earlier pick-up, tap Talk to Someone, choose \u201cPick-up,\u201d and say which days and times work for you. Your office will tell you if a car can be ready sooner.", showTalkBtn: true, topic: "Picking up my vehicle / reservation" },
+
+ { k: ["come in later","come in a bit later","return later than","reschedule my return","change my return time","move my return","return at a different time","running late to return","late for my return","drop off later"],
+   a: "To change your return time, reschedule it in the Lyft Driver App (Vehicle tab \u2192 Schedule a return), or tap Talk to Someone, choose \u201cDrop-off,\u201d and tell your office the new time.", showTalkBtn: true, topic: "Return vehicle / end rental" },
+
  // Nov 30 2026: from Unmatched / Escalation logs Nov 17-30.
  { k: ["didn't complete my minimum","didn't complete my 20","couldn't complete my minimum","didn't make my minimum","won't make my minimum","won't make the 20","missed my minimum","missed the ride minimum","didn't meet the minimum","didn't meet my minimum","can't meet the minimum","couldn't meet my minimum","not complete my minimum"],
    a: "If a car problem, repair or tow kept you from driving, tap Talk to Someone, choose \u201cCredit for days I couldn\u2019t drive,\u201d and include which days and what happened. Your office will review it.", topic: "Credit request" },
@@ -6084,7 +6102,7 @@ var CARD_ANSWERS = [
    a: "Si es una emergencia o el carro no arranca, llama a la asistencia en carretera de Holman: (833) 274-5938. Para otros problemas, toca Support \u2192 Talk to Someone, elige \u201cCar problem, maintenance or repair\u201d y describe qué le pasa al carro.", topic: "Maintenance / repair" },
 
  // Nov 16 2026: from Unmatched / Escalation logs Nov 13-16.
- { k: ["send message to flex drive","send a message to flex drive","send a message to flexdrive","message flexdrive","message to flex drive","message the office","email the office","email to office","email to the office","write an email","email the team","send an email","send an email with updates","get a message to","send a message to staff","send this to the team","send this mail","send this email","send to the team","send this to my office","send this message to","message to staff","message the staff","message my office","message the office","get a message to","send a message to","message flexdrive","message to flexdrive","report a problem with my rental","report problem with rental","report a problem with the rental","report a problem with my car"],
+ { k: ["message team","message the team","message my team","contact team","contact the team","text the team","send message to flex drive","send a message to flex drive","send a message to flexdrive","message flexdrive","message to flex drive","message the office","email the office","email to office","email to the office","write an email","email the team","send an email","send an email with updates","get a message to","send a message to staff","send this to the team","send this mail","send this email","send to the team","send this to my office","send this message to","message to staff","message the staff","message my office","message the office","get a message to","send a message to","message flexdrive","message to flexdrive","report a problem with my rental","report problem with rental","report a problem with the rental","report a problem with my car"],
    a: "I can send a message to your rental office for you. Tap Talk to Someone, tell them what\u2019s going on, and they\u2019ll reply by email.", topic: "Contact info / phone number / how to reach Flexdrive" },
 
  { k: ["send a photo","send photos","send pictures","send a picture","upload a photo","upload photos","attach a photo","attach photos"],
@@ -7129,7 +7147,7 @@ var CARD_ANSWERS = [
  a: "Weekly rates vary by market and mileage plan. To see your exact rate: Lyft Driver App → Vehicles and Devices → Your Vehicles → See Details.", topic: "Rental cost / weekly rate" },
 
  { k: ["do i need an appointment","appointment required","is appointment needed","need appointment flexdrive"],
- a: "Appointments are not required but appreciated for returns and inspections. Walk-ins are welcome Mon–Fri 9AM–5PM.", topic: "Office hours / office location" },
+ a: "Appointments are not required but appreciated for returns and inspections. Walk-ins are welcome Mon–Fri 9AM–5PM.", topic: "Office hours / office location", apptCard: true },
 
  { k: ["what is the office address","office address","flexdrive address","where is flexdrive located"],
  a: "Your office address depends on your market. Tap 'My office' or share your city and I will look it up for you.", topic: "My office / office info" },
@@ -7200,7 +7218,7 @@ var CARD_ANSWERS = [
    a: "Credits for days you couldn't use the vehicle (for example, while it was in the shop) are reviewed case by case before they can be approved. Tap Talk to Someone and include the dates the vehicle was unavailable and what happened. Our team will review your account and follow up.",
    sendMsgBtn: true, topic: "Downtime credit request" },
 
- { k: ["still being charged","charged after returning","returned weeks ago","returned 2 weeks ago","returned two weeks ago","returned the car and still","took my money when i returned","took my money when i return","only returned a week after","returned a week after","me siguen cobrando", "me sigue cobrando", "siguen cobrando", "sigo pagando", "entregue el carro y", "ya entregue el carro", "charged after i returned", "charged after returning", "charged after return", "charged after the return", "charged after i dropped off", "charged even though i returned", "still charged after", "still being charged after", "returned the car and still", "returned it and still", "returned and still being charged", "after i returned the car", "after returning the car", "since i returned", "contract not closed", "contract isn't closed", "contract hasn't closed", "contract still open", "towed to a yard after", "towed after the accident", "towed after an accident", "towed after my accident"],
+ { k: ["vehicle i no longer have","car i no longer have","no longer have the car","no longer have the vehicle","charged for a car i returned","charged for a vehicle i returned","still being charged","charged after returning","returned weeks ago","returned 2 weeks ago","returned two weeks ago","returned the car and still","took my money when i returned","took my money when i return","only returned a week after","returned a week after","me siguen cobrando", "me sigue cobrando", "siguen cobrando", "sigo pagando", "entregue el carro y", "ya entregue el carro", "charged after i returned", "charged after returning", "charged after return", "charged after the return", "charged after i dropped off", "charged even though i returned", "still charged after", "still being charged after", "returned the car and still", "returned it and still", "returned and still being charged", "after i returned the car", "after returning the car", "since i returned", "contract not closed", "contract isn't closed", "contract hasn't closed", "contract still open", "towed to a yard after", "towed after the accident", "towed after an accident", "towed after my accident"],
    a: "Once your vehicle is back on our lot, we close your contract, then backdate your charges and/or reimburse you if needed. A reimbursement is issued as a bonus, or taken off your outstanding balance if you have one. We'll let you know by email once it's done.\n\nIf your vehicle was towed to a yard after an accident (for example, because it was blocking traffic), we backdate once the vehicle arrives on our lot.\n\nStill have questions? Tap Talk to Someone and include your return date.",
    sendMsgBtn: true, topic: "Charged after return" },
 
@@ -9059,7 +9077,12 @@ function submitContactForm() {
  var files = (fileInput && fileInput.files && ATTACH_CONFIG[reason]) ? fileInput.files : [];
 
  var responsePref = document.getElementById('cf-response-pref') ? document.getElementById('cf-response-pref').value : '';
-  if (!name || !phone || !reason || !message || !responsePref) {
+  // Dec 2026 (privacy): renters are identified by license plate or last 6 of the VIN. Only renters
+  // without either give the phone number or email on their Flexdrive profile.
+  var _ident = window.milesReadIdentity ? window.milesReadIdentity() : { plate: '', phone: phone, email: email };
+  if (_ident.error) { alert(_ident.error); try { document.getElementById(_ident.focus).focus(); } catch (e) {} return; }
+  phone = _ident.phone; email = _ident.email; window.__milesPlate = _ident.plate;
+  if (!name || !reason || !message || !responsePref) {
     alert('Please fill in all required fields.');
     return;
   }
@@ -9076,25 +9099,7 @@ function submitContactForm() {
     document.getElementById('attach-drop-zone').style.borderColor = '#D93025';
     return;
   }
-  var _phoneDigits = phone.replace(/[^0-9]/g, '');
-  if (_phoneDigits.length === 11 && _phoneDigits.charAt(0) === '1') _phoneDigits = _phoneDigits.slice(1);
-  if (_phoneDigits.length !== 10) {
-    alert('Please enter a 10-digit phone number, for example (555) 123-4567.');
-    try { document.getElementById('cf-phone').focus(); } catch (e) {}
-    return;
-  }
-  if (!email) {
-    alert('Please enter your email address.');
-    return;
-  }
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
-    alert('Please enter a valid email address.');
-    return;
-  }
-  if (checkEmailTypo()) {
-    try { document.getElementById('cf-email-suggest').scrollIntoView({ block: 'center' }); } catch (e) {}
-    return; // renter picks "Yes, fix it" or "No, keep mine", then taps Send again
-  }
+  // (phone / email format checks now happen in milesReadIdentity)
  if (reason === 'Vehicle drop-off') {
  var _missing = DROPOFF_SLOTS.filter(function(s){ return s.required && !dropoffPhotos[s.key]; });
  if (_missing.length) { alert('Please add these required photos:\n\u2022 ' + _missing.map(function(s){ return s.label; }).join('\n\u2022 ')); return; }
@@ -9161,7 +9166,8 @@ function doSubmit(name, email, phone, reason, message, regionName, attachment, r
    'CONTACT DETAILS\n' +
    divider + '\n' +
    'Name:    ' + name + '\n' +
-   'Phone:   ' + phone + '\n' +
+   (window.__milesPlate ? 'Plate/VIN: ' + window.__milesPlate + '\n' : '') +
+   (phone ? 'Phone:   ' + phone + '\n' : '') +
    (email ? 'Email:   ' + email + '\n' : '') +
    'Region:  ' + regionName + ' (' + (userRegion || 'UNKNOWN') + ')' + '\n' +
    'Time:    ' + new Date().toLocaleString('en-US', { timeZone: 'America/Los_Angeles', month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }) + '\n\n' +
@@ -9177,6 +9183,8 @@ function doSubmit(name, email, phone, reason, message, regionName, attachment, r
  name: name,
  email: email,
  phone: phone,
+ plate: window.__milesPlate || '',
+ test: !!window.MILES_TEST_MODE,
  reason: reason,
  messageOnly: message,
  message: structuredMessage,
@@ -10085,7 +10093,7 @@ function clearAttachment() {
     var other=document.createElement('button'); other.className='quick-btn'; other.textContent='Different office';
     other.onclick=function() { pendingOffice=null; officeVersion++; rememberBot('Which city did you rent your vehicle from?'); actions.replaceWith(officeChoices()); };
     actions.appendChild(other);
-    var text=source==='gps' ? 'You appear to be near '+VENDORS[code].regionName+'. Is that where you rented your vehicle? Your rental office may be different from where you are now.' : 'Is '+VENDORS[code].regionName+' the office where you rented your vehicle?';
+    var text=source==='gps' ? (window.__milesGpsMiles ? 'The closest Flexdrive office to you is '+VENDORS[code].regionName+', about '+window.__milesGpsMiles+' miles away. Is that where you rented your vehicle?' : 'You appear to be near '+VENDORS[code].regionName+'. Is that where you rented your vehicle? Your rental office may be different from where you are now.') : 'Is '+VENDORS[code].regionName+' the office where you rented your vehicle?';
     renderMessage('assistant',text,actions);
   }
   function officeChoices() {
@@ -10093,22 +10101,45 @@ function clearAttachment() {
     var location=document.createElement('button'); location.className='quick-btn'; location.textContent='◎ Use my location';
     var note=document.createElement('div'); note.className='location-note'; note.setAttribute('role','status');
     note.textContent='Optional · one-time location check, not stored or shared.';
+    // Dec 2026: sturdier location check. Retries once with a cached position if the first try times out,
+    // suggests the nearest office up to ~300 miles away (with the distance), explains how to turn
+    // location on when it's blocked, and logs the failure reason (never coordinates) to Unmatched
+    // Questions as "[location: …]" so we can see real-world problems.
     location.onclick=function() {
-      if (!navigator.geolocation) { note.textContent='Location is unavailable. What city did you rent from?'; return; }
-      var version=++officeVersion;
-      location.disabled=true; location.textContent='Finding nearby city…';
-      navigator.geolocation.getCurrentPosition(function(position) {
-        location.disabled=false; location.textContent='◎ Use my location';
+      var es=window.milesLang==='es';
+      function fail(kind, text) {
+        location.disabled=false; location.textContent=es?'◎ Usar mi ubicación':'◎ Use my location';
+        note.textContent=text;
+        try { logMetric('unmatched','question','[location: '+kind+'] '+(navigator.userAgent.match(/iPhone|iPad|Android|Macintosh|Windows/)||['other'])[0]); } catch (e) {}
+      }
+      var howTo = /iPhone|iPad/.test(navigator.userAgent)
+        ? (es?' Para activarla: Ajustes → Privacidad y seguridad → Localización → Sitios web de Safari → Mientras se usa. O escribe tu ciudad.':' To turn it on: Settings → Privacy & Security → Location Services → Safari Websites → While Using. Or just type your city.')
+        : /Android/.test(navigator.userAgent)
+        ? (es?' Para activarla: toca el candado junto a la dirección → Permisos → Ubicación → Permitir. O escribe tu ciudad.':' To turn it on: tap the lock next to the web address → Permissions → Location → Allow. Or just type your city.')
+        : (es?' Permite la ubicación para este sitio en tu navegador, o escribe tu ciudad.':' Allow location for this site in your browser settings, or just type your city.');
+      if (!navigator.geolocation) { fail('unsupported', es?'Este navegador no comparte la ubicación. ¿En qué ciudad rentaste?':'This browser can’t share location. What city did you rent from?'); return; }
+      if (window.isSecureContext===false) { fail('insecure', es?'La ubicación no está disponible en esta página. ¿En qué ciudad rentaste?':'Location isn’t available on this page. What city did you rent from?'); return; }
+      try {
+        var pp=document.permissionsPolicy||document.featurePolicy;
+        if (pp && pp.allowsFeature && !pp.allowsFeature('geolocation')) { fail('blocked by site settings', es?'La ubicación está desactivada para esta página. ¿En qué ciudad rentaste?':'Location is turned off for this page. What city did you rent from?'); return; }
+      } catch (e) {}
+      var version=++officeVersion, retried=false;
+      location.disabled=true; location.textContent=es?'Buscando la oficina más cercana…':'Finding the nearest office…';
+      function found(position) {
+        location.disabled=false; location.textContent=es?'◎ Usar mi ubicación':'◎ Use my location';
         if (version!==officeVersion) return;
         var result=MilesOffice.nearest(position.coords.latitude,position.coords.longitude,Object.keys(VENDORS));
-        if (!result || result.distance>160) { note.textContent='No nearby Flexdrive market found. What city did you rent from?'; return; }
-        note.textContent='Nearby market found. Please confirm your rental office below.';
+        if (!result || result.distance>480) { fail('far', es?'No hay una oficina de Flexdrive cerca de ti. ¿En qué ciudad rentaste?':'There’s no Flexdrive office near you. What city did you rent from?'); return; }
+        window.__milesGpsMiles = result.distance>160 ? Math.round(result.distance*0.621371/5)*5 : 0;
         suggestOffice(result.code,'gps');
-      },function(error) {
-        location.disabled=false; location.textContent='◎ Use my location';
+      }
+      function failed(error) {
         if (version!==officeVersion) return;
-        note.textContent=error.code===1 ? 'Location wasn’t shared. What city did you rent from?' : 'Couldn’t find your location. What city did you rent from?';
-      },{enableHighAccuracy:false,timeout:10000,maximumAge:0});
+        if (error && error.code===3 && !retried) { retried=true; navigator.geolocation.getCurrentPosition(found,failed,{enableHighAccuracy:false,timeout:15000,maximumAge:600000}); return; }
+        if (error && error.code===1) fail('denied', (es?'No se compartió la ubicación.':'Location wasn’t shared.')+howTo);
+        else fail(error && error.code===3 ? 'timeout' : 'unavailable', es?'No pude encontrar tu ubicación. ¿En qué ciudad rentaste?':'Couldn’t find your location. What city did you rent from?');
+      }
+      navigator.geolocation.getCurrentPosition(found,failed,{enableHighAccuracy:false,timeout:10000,maximumAge:120000});
     };
     wrap.appendChild(location);
     var details=document.createElement('details'); details.className='office-list';
@@ -11595,6 +11626,29 @@ function clearAttachment() {
       : '\n\nIf you return your car on a closed day, use the overnight drop box; your contract closes the next business day. Messages sent that day are answered when the office reopens.');
   }
   try { CARD_ANSWERS.forEach(function (c) { if (c.holidayCard) Object.defineProperty(c, 'a', { get: holidayAnswer, configurable: true }); }); } catch (e) {}
+  // Dec 2026: appointment answer uses the office's real hours, and unstaffed offices get the drop-off answer.
+  try {
+    CARD_ANSWERS.forEach(function (c) {
+      if (!c.apptCard) return;
+      Object.defineProperty(c, 'a', { configurable: true, get: function () {
+        var code = window.userRegion, v = code && VENDORS[code];
+        if (v && typeof isUnstaffed === 'function' && isUnstaffed(code))
+          return officeShortName(code) + ' isn\u2019t staffed, so there are no walk-ins or appointments. Returns are drop-off only: tap Talk to Someone, choose \u201cVehicle drop-off,\u201d and follow the photo steps.';
+        var hrs = v && v.office && v.office.hours ? v.office.hours.replace('Monday-Friday, ', 'Monday\u2013Friday ') : 'Monday\u2013Friday';
+        return 'Appointments are not required but appreciated for returns and inspections. Walk-ins are welcome ' + hrs + '.' + (window.milesHolidayNote && code ? window.milesHolidayNote(code) : '');
+      } });
+    });
+  } catch (e) {}
+  // Dec 2026: the Nov 16, 2026 rental agreement update applies to Phoenix (PHX) rentals only.
+  try {
+    CARD_ANSWERS.forEach(function (c) {
+      if (c.topic !== 'Rental agreement update') return;
+      var phx = c.a;
+      var other = 'The rental agreement update from November 16, 2026 applies to Phoenix rentals only, so nothing changes for your rental. You can read the full agreement anytime here: https://www.flexdrive.com/rental-agreement\n\nIf you got a notice and have a question about it, tap Talk to Someone.';
+      Object.defineProperty(c, 'a', { configurable: true, get: function () { return window.userRegion === 'PHX' ? phx : other; } });
+      Object.defineProperty(c, 'topic', { configurable: true, get: function () { return window.userRegion === 'PHX' ? 'Rental agreement update' : 'Rental agreement update (not PHX)'; } });
+    });
+  } catch (e) {}
   var baseOpen = window.openContactModal;
   if (typeof baseOpen === 'function') window.openContactModal = function () {
     var r = baseOpen.apply(this, arguments);
@@ -11827,7 +11881,9 @@ function clearAttachment() {
     "Itemized balance": "Para ver cada cobro: app Lyft Driver \u2192 Main Menu \u2192 Account \u2192 Express Drive billing history. Ahí aparecen los cobros y créditos por semana. Si algo no está claro, toca Talk to Someone, elige \u201cQuestion about a charge\u201d y pide a tu oficina un desglose.",
     "Car still active in app": "Si devolviste el carro, o lo remolcaron o lo recogieron, pero todavía aparece activo en la app de Lyft, tu oficina tiene que cerrar la renta. Toca Talk to Someone, elige \u201cReturn my car (Drop-off)\u201d e incluye tu placa y la fecha en que dejaste de tener el carro. Los cobros se ajustan a la fecha en que el carro regresó a Flexdrive.",
     "EV won't charge": "Primero prueba otro cargador u otra red. Si el carro no carga en ningún lado, o el puerto de carga está dañado, llama a Holman 24/7 al (833) 274-5938 para no quedarte varado, y luego toca Talk to Someone, elige \u201cEV or charging help\u201d e incluye tu placa y qué pasa al conectarlo. Tu oficina organizará la reparación o los siguientes pasos.",
-    "Rental agreement update": "Flexdrive actualizó su contrato de renta el 16 de noviembre de 2026. Puedes leer la versión actual aquí: https://www.flexdrive.com/rental-agreement\n\nSegún el contrato, si sigues rentando después de una actualización, aplican los nuevos términos. Si tienes una pregunta sobre cómo un cambio afecta tu renta, toca Talk to Someone y dile a tu oficina sobre qué parte preguntas.",
+    "Rental agreement update": "Flexdrive actualizó el contrato de renta de Phoenix el 16 de noviembre de 2026. Puedes leer la versión actual aquí: https://www.flexdrive.com/rental-agreement\n\nSegún el contrato, si sigues rentando después de una actualización, aplican los nuevos términos. Si tienes una pregunta sobre cómo un cambio afecta tu renta, toca Talk to Someone y dile a tu oficina sobre qué parte preguntas.",
+    "Rental agreement update (not PHX)": "La actualización del contrato de renta del 16 de noviembre de 2026 aplica solo a las rentas de Phoenix, así que no cambia nada en tu renta. Puedes leer el contrato completo aquí: https://www.flexdrive.com/rental-agreement\n\nSi recibiste un aviso y tienes una pregunta, toca Talk to Someone.",
+    "Account hold": "Si tu cuenta de Lyft tiene un bloqueo o no puedes entrar, comunícate con Lyft desde Help en la app Lyft Driver; Flexdrive no puede cambiar bloqueos en tu cuenta de Lyft. Si el bloqueo es por un saldo de renta pendiente, págalo en la app de Lyft (Account \u2192 Pay and Tax Info \u2192 Pay Now) o toca Talk to Someone para preguntarle a tu oficina.",
     "Credit request": "Si un problema del carro, una reparación o una grúa no te dejó manejar, toca Talk to Someone, elige \u201cCredit for days I couldn\u2019t drive\u201d e incluye qué días fueron y qué pasó. Tu oficina lo revisará."
   };
   var lastShown = {};
@@ -11957,5 +12013,77 @@ function clearAttachment() {
   };
 })();
 </script>
+<script>
+// RENTER ID BY PLATE / VIN (Dec 2026, privacy). The form asks for Name and License plate or last 6
+// of the VIN. Offices look the renter up by plate/VIN (current or past car). Only renters who check
+// "I don't have my plate or VIN" give the phone number or email on their Flexdrive profile.
+// Phone and email are no longer asked of everyone, so they no longer reach Slack for most requests.
+(function () {
+  function es() { return window.milesLang === 'es'; }
+  var nameIn = document.getElementById('cf-name');
+  var phoneField = document.getElementById('cf-phone') && document.getElementById('cf-phone').closest('.modal-field');
+  var emailField = document.getElementById('cf-email') && document.getElementById('cf-email').closest('.modal-field');
+  if (!nameIn || !phoneField || !emailField) return;
+  phoneField.hidden = true; emailField.hidden = true;
+  var wrap = document.createElement('div'); wrap.className = 'modal-field'; wrap.id = 'cf-plate-wrap';
+  wrap.innerHTML = '<label class="modal-label" for="cf-plate" id="cf-plate-label"></label>' +
+    '<input class="modal-input" id="cf-plate" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="17" />' +
+    '<label class="form-no-reply cf-noplate-row"><input type="checkbox" id="cf-noplate" /> <span id="cf-noplate-text"></span></label>';
+  var contactWrap = document.createElement('div'); contactWrap.className = 'modal-field'; contactWrap.id = 'cf-contact-wrap'; contactWrap.hidden = true;
+  contactWrap.innerHTML = '<label class="modal-label" for="cf-contact" id="cf-contact-label"></label>' +
+    '<input class="modal-input" id="cf-contact" type="text" autocomplete="email" inputmode="email" />' +
+    '<span class="form-caption" id="cf-contact-caption"></span>';
+  var nameField = nameIn.closest('.modal-field');
+  (nameIn.closest('.modal-row') || nameField).after(wrap); wrap.after(contactWrap);
+  var plate = document.getElementById('cf-plate'), noPlate = document.getElementById('cf-noplate'), contact = document.getElementById('cf-contact');
+  function labels() {
+    var e = es();
+    var nl = document.querySelector('label[for="cf-name"]'); if (nl) nl.textContent = e ? 'Nombre *' : 'Name *';
+    nameIn.placeholder = e ? 'Tu nombre' : 'Your name';
+    document.getElementById('cf-plate-label').textContent = e ? 'Placa o últimos 6 del VIN *' : 'License plate or last 6 of VIN *';
+    plate.placeholder = e ? 'Ej.: 9KHP432 o 025799' : 'e.g. 9KHP432 or 025799';
+    document.getElementById('cf-noplate-text').textContent = e ? 'No tengo mi placa ni el VIN' : 'I don\u2019t have my plate or VIN';
+    document.getElementById('cf-contact-label').textContent = e ? 'Teléfono o correo de tu perfil de Flexdrive *' : 'Phone number or email on your Flexdrive profile *';
+    contact.placeholder = e ? '(555) 000-0000 o tu@correo.com' : '(555) 000-0000 or you@email.com';
+    document.getElementById('cf-contact-caption').textContent = e ? 'Lo usamos solo para encontrar tu cuenta.' : 'We only use this to find your account.';
+  }
+  function sync() {
+    contactWrap.hidden = !noPlate.checked; plate.disabled = noPlate.checked;
+    if (noPlate.checked) { plate.value = ''; setTimeout(function () { try { contact.focus(); } catch (e) {} }, 50); }
+  }
+  noPlate.addEventListener('change', sync);
+  plate.addEventListener('input', function () { var v = plate.value.toUpperCase(); if (v !== plate.value) plate.value = v; });
+  labels(); sync();
+  window.milesReadIdentity = function () {
+    var e = es();
+    if (!noPlate.checked) {
+      var p = plate.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+      if (!p) { // guided flows (drop-off, swap) already asked for the plate in the message
+        var m = (document.getElementById('cf-message').value || '').match(/(?:license plate|plate)[^:\n]*:\s*([A-Za-z0-9 -]{2,17})/i);
+        if (m) { p = m[1].toUpperCase().replace(/[^A-Z0-9]/g, ''); plate.value = p; }
+      }
+      if (p.length > 8 && p.length <= 17) p = p.slice(-6);   // a full VIN was typed: keep the last 6
+      if (p.length < 2 || p.length > 8) return { focus: 'cf-plate', error: e ? 'Escribe tu placa o los últimos 6 caracteres del VIN, o marca \u201cNo tengo mi placa ni el VIN.\u201d' : 'Please enter your license plate or the last 6 characters of your VIN, or check \u201cI don\u2019t have my plate or VIN.\u201d' };
+      return { plate: p, phone: '', email: '' };
+    }
+    var c = contact.value.trim();
+    if (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c)) return { plate: '', phone: '', email: c };
+    var d = c.replace(/[^0-9]/g, ''); if (d.length === 11 && d.charAt(0) === '1') d = d.slice(1);
+    if (d.length === 10) return { plate: '', phone: '(' + d.slice(0, 3) + ') ' + d.slice(3, 6) + '-' + d.slice(6), email: '' };
+    return { focus: 'cf-contact', error: e ? 'Escribe el teléfono (10 dígitos) o el correo de tu perfil de Flexdrive.' : 'Please enter the 10-digit phone number or the email on your Flexdrive profile.' };
+  };
+  // Remember name + plate on this phone for next time (never phone or email).
+  var KEY = 'miles_form_id';
+  function restore() { try { var d = JSON.parse(localStorage.getItem(KEY) || '{}'); if (d.name && !nameIn.value) nameIn.value = d.name; if (d.plate && !plate.value && !noPlate.checked) plate.value = d.plate; } catch (e) {} }
+  var baseOpen = window.openContactModal;
+  if (typeof baseOpen === 'function') window.openContactModal = function () { var r = baseOpen.apply(this, arguments); try { labels(); phoneField.hidden = true; emailField.hidden = true; plate.value = ''; contact.value = ''; noPlate.checked = false; sync(); restore(); } catch (e) {} return r; };
+  var baseSave = window.milesSaveRequest;
+  window.milesSaveRequest = function (body, payload) {
+    try { localStorage.setItem(KEY, JSON.stringify({ name: payload && payload.name || '', plate: payload && payload.plate || '' })); } catch (e) {}
+    return baseSave ? baseSave.apply(this, arguments) : undefined;
+  };
+})();
+</script>
+<style>.cf-noplate-row { display:flex; align-items:center; gap:8px; margin-top:8px; font-size:14px; } #cf-plate { text-transform:uppercase; letter-spacing:0.04em; }</style>
 </body>
 </html>
